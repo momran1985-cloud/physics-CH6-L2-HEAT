@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الفيزياء التحصيلية | تغيرات حالة المادة وقوانين الديناميكا الحرارية</title>
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خط Cairo و Tajawal للغة العربية الاحترافية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- مكتبة MathJax لعرض المعادلات الفيزيائية بدقة عالية -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#060d1f',
+                            900: '#0a1633',
+                            800: '#10234d',
+                            700: '#18346e',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#d4af37',
+                            600: '#b48a1e',
+                        },
+                        skybrand: {
+                            400: '#38bdf8',
+                            500: '#0284c7',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            overflow-x: hidden;
+        }
+        .math-ltr {
+            direction: ltr;
+            display: inline-block;
+            unicode-bidi: embed;
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #d4af37 0%, #f3d06b 50%, #b48a1e 100%);
+        }
+        .navy-gradient {
+            background: linear-gradient(135deg, #060d1f 0%, #0f234d 60%, #15316b 100%);
+        }
+        @keyframes pulseFlow {
+            0% { stroke-dashoffset: 24; }
+            100% { stroke-dashoffset: 0; }
+        }
+        .flow-line {
+            stroke-dasharray: 8 4;
+            animation: pulseFlow 1.2s linear infinite;
+        }
+        .tab-active {
+            background: linear-gradient(135deg, #0f234d 0%, #18346e 100%);
+            color: #fbbf24;
+            border-bottom: 4px solid #d4af37;
+        }
+        .dark .tab-active {
+            background: linear-gradient(135deg, #d4af37 0%, #b48a1e 100%);
+            color: #060d1f;
+            border-bottom: 4px solid #38bdf8;
+        }
+        /* تحسين الطباعة للشهادة */
+        @media print {
+            body * { visibility: hidden; }
+            #certificate-printable, #certificate-printable * { visibility: visible; }
+            #certificate-printable {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-navy-950 dark:text-slate-100 transition-colors duration-300">
+
+    <!-- ==================== الترويسة (HEADER) ==================== -->
+    <header class="navy-gradient text-white shadow-xl border-b-4 border-gold-500 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                
+                <!-- شعار مدارس الأنجال الأهلية بالأحساء المصمم باحترافية (SVG) -->
+                <div class="flex items-center gap-3.5">
+                    <div class="relative flex-shrink-0 w-16 h-16 sm:w-18 sm:h-18 bg-white/10 backdrop-blur-md rounded-2xl p-1.5 border border-gold-400/50 shadow-lg flex items-center justify-center">
+                        <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#10234d"/>
+                                    <stop offset="100%" stop-color="#060d1f"/>
+                                </linearGradient>
+                                <linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#fde047"/>
+                                    <stop offset="50%" stop-color="#d4af37"/>
+                                    <stop offset="100%" stop-color="#a16207"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- درع التميز -->
+                            <path d="M60 6 L108 24 L108 62 C108 92 60 114 60 114 C60 114 12 92 12 62 L12 24 Z" fill="url(#shieldGrad)" stroke="url(#goldRim)" stroke-width="4"/>
+                            <!-- مدارات الذرة والعلوم -->
+                            <ellipse cx="60" cy="54" rx="30" ry="11" transform="rotate(-25 60 54)" fill="none" stroke="#38bdf8" stroke-width="2" opacity="0.85"/>
+                            <ellipse cx="60" cy="54" rx="30" ry="11" transform="rotate(25 60 54)" fill="none" stroke="#38bdf8" stroke-width="2" opacity="0.85"/>
+                            <!-- نخلة الأحساء الذهبية في المنتصف -->
+                            <path d="M60 68 L60 44" stroke="url(#goldRim)" stroke-width="3.2" stroke-linecap="round"/>
+                            <path d="M60 45 Q47 36 39 44 M60 45 Q73 36 81 44 M60 43 Q48 30 43 35 M60 43 Q72 30 77 35 M60 42 L60 31" stroke="#fbbf24" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+                            <!-- كتاب مفتوح في القاعدة -->
+                            <path d="M36 74 Q48 70 60 76 Q72 70 84 74 L84 85 Q72 81 60 87 Q48 81 36 85 Z" fill="#ffffff" opacity="0.95"/>
+                            <line x1="60" y1="76" x2="60" y2="87" stroke="#10234d" stroke-width="1.8"/>
+                            <!-- نجمة التفوق -->
+                            <circle cx="60" cy="21" r="3" fill="#fbbf24"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="bg-gold-500/20 text-gold-400 border border-gold-400/40 text-xs font-bold px-2.5 py-0.5 rounded-full">
+                                مدارس الأنجال الأهلية بالأحساء
+                            </span>
+                            <span class="bg-sky-500/20 text-sky-300 border border-sky-400/30 text-xs font-semibold px-2.5 py-0.5 rounded-full">
+                                فيزياء 2 - الفصل 6 (الدرس 2)
+                            </span>
+                        </div>
+                        <h1 class="text-lg sm:text-xl md:text-2xl font-extrabold text-white mt-1 tracking-tight">
+                            تغيرات حالة المادة وقوانين الديناميكا الحرارية
+                        </h1>
+                        <p class="text-xs sm:text-sm text-sky-200 flex items-center gap-1.5 mt-0.5">
+                            <i class="fa-solid fa-chalkboard-user text-gold-400"></i>
+                            <span>إشراف وتقديم: <strong class="text-gold-400">أ. محمد عمران</strong> — معلم مادة الفيزياء</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- أزرار التحكم (الوضع الليلي + ملخص الثوابت) -->
+                <div class="flex items-center gap-2.5 self-end md:self-center">
+                    <button onclick="toggleConstantsModal()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs sm:text-sm font-bold text-gold-400 flex items-center gap-2 transition">
+                        <i class="fa-solid fa-table-list"></i>
+                        <span>جدول الثوابت (6-2)</span>
+                    </button>
+                    <button id="themeToggle" onclick="toggleDarkMode()" title="تبديل الوضع الليلي/النهاري" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-sky-300 hover:text-gold-400 transition">
+                        <i id="themeIcon" class="fa-solid fa-moon text-base"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- شريط التبويبات الأربعة الرئيسية -->
+        <nav class="bg-white dark:bg-navy-900 text-slate-700 dark:text-slate-200 border-t border-slate-200 dark:border-navy-700 shadow-sm">
+            <div class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-1 py-1.5" role="tablist">
+                    <button onclick="switchTab('tab-explain')" id="btn-tab-explain" class="tab-btn tab-active flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm md:text-base transition-all cursor-pointer">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                        <span>1. الشرح والتلخيص الذكي</span>
+                    </button>
+                    <button onclick="switchTab('tab-diagrams')" id="btn-tab-diagrams" class="tab-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm md:text-base hover:bg-slate-100 dark:hover:bg-navy-800 transition-all cursor-pointer">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>2. الرسومات التفاعلية</span>
+                    </button>
+                    <button onclick="switchTab('tab-practice')" id="btn-tab-practice" class="tab-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm md:text-base hover:bg-slate-100 dark:hover:bg-navy-800 transition-all cursor-pointer">
+                        <i class="fa-solid fa-calculator"></i>
+                        <span>3. القوانين والمسائل</span>
+                    </button>
+                    <button onclick="switchTab('tab-quiz')" id="btn-tab-quiz" class="tab-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm md:text-base hover:bg-slate-100 dark:hover:bg-navy-800 transition-all cursor-pointer">
+                        <i class="fa-solid fa-award"></i>
+                        <span>4. الاختبار التحصيلي</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ==================== المحتوى الرئيسي ==================== -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- ========================================================= -->
+        <!-- التبويب الأول: الشرح والتلخيص الذكي للتحصيلي                -->
+        <!-- ========================================================= -->
+        <section id="tab-explain" class="tab-content space-y-6">
+            
+            <!-- شريط مفاتيح التحصيلي السريعة -->
+            <div class="bg-gradient-to-l from-navy-900 via-navy-800 to-sky-900 text-white rounded-2xl p-5 sm:p-6 shadow-lg border border-gold-500/40">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-xl gold-gradient text-navy-950 flex items-center justify-center font-black text-xl shadow">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-extrabold text-gold-400">مفاتيح وتنبيهات التحصيلي الذهبية (ص 178 - 185)</h2>
+                        <p class="text-xs sm:text-sm text-sky-200">أهم الأسرار والتريكات التي تتكرر سنوياً في اختبار التحصيلي — إعداد أ. محمد عمران</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                    <div class="bg-white/10 backdrop-blur-sm p-4 rounded-xl border border-white/15">
+                        <span class="inline-block bg-gold-500 text-navy-950 font-extrabold text-xs px-2.5 py-0.5 rounded-md mb-2">سر التحصيلي #1</span>
+                        <p class="leading-relaxed">أثناء <strong>الانصهار</strong> و<strong>الغليان</strong> تبقى <strong>درجة الحرارة ثابتة</strong>؛ لأن الطاقة الحرارية المكتسبة تُستهلك في التغلب على قوى الترابط (تغيير طاقة الوضع/الشكل) ولا تزيد متوسط الطاقة الحركية للجزيئات.</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm p-4 rounded-xl border border-white/15">
+                        <span class="inline-block bg-sky-400 text-navy-950 font-extrabold text-xs px-2.5 py-0.5 rounded-md mb-2">سر التحصيلي #2</span>
+                        <p class="leading-relaxed">للمادة الواحدة دائماً: <span class="math-ltr font-bold text-gold-300">$H_v > H_f$</span> (لأن فصل الجزيئات تماماً لتتحول لغاز يتطلب طاقة أكبر بكثير من مجرد إضعاف الروابط للانصهار). للماء: $H_v \approx 6.8 \times H_f$.</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm p-4 rounded-xl border border-white/15">
+                        <span class="inline-block bg-emerald-400 text-navy-950 font-extrabold text-xs px-2.5 py-0.5 rounded-md mb-2">سر التحصيلي #3</span>
+                        <p class="leading-relaxed">لا يمكن لأي محرك حراري أن يحول <strong>جميع</strong> الحرارة الداخلة إلى شغل ميكانيكي (<span class="math-ltr font-bold text-rose-300">$\text{Efficiency} < 100\%$</span>)، وهذا جوهر القانون الثاني في الديناميكا الحرارية.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بطاقات الشرح التفصيلي المنظم -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+                <!-- البطاقة 1: تغيرات حالة المادة ودرجتا الانصهار والغليان -->
+                <article class="bg-white dark:bg-navy-900 rounded-2xl p-6 shadow-md border border-slate-200 dark:border-navy-700 hover:border-sky-500 transition">
+                    <div class="flex items-center justify-between border-b border-slate-100 dark:border-navy-800 pb-3 mb-4">
+                        <h3 class="text-lg font-extrabold text-navy-900 dark:text-gold-400 flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-lg bg-sky-100 dark:bg-sky-900/50 text-sky-600 dark:text-sky-400 flex items-center justify-center font-bold">1</span>
+                            تغيرات حالة المادة (ص 178 - 179)
+                        </h3>
+                        <span class="text-xs font-bold bg-slate-100 dark:bg-navy-800 px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-300">Changes of State</span>
+                    </div>
+                    <div class="space-y-3 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+                        <p>توجد المادة غالباً في ثلاث حالات شائعة: <strong>الصلبة، السائلة، والغازية</strong>. وعند تزويد المادة بطاقة حرارية يتغير شكلها وطريقة تخزين الذرات للطاقة دون تغير بنيتها الجزيئية:</p>
+                        <ul class="space-y-2 pr-4 list-disc marker:text-gold-500">
+                            <li><strong>درجة الانصهار (Melting Point):</strong> درجة الحرارة التي تتغير عندها المادة من الحالة الصلبة إلى السائلة (للماء <span class="math-ltr font-bold">$273\text{ K} = 0^\circ\text{C}$</span>).</li>
+                            <li><strong>درجة الغليان (Boiling Point):</strong> درجة الحرارة التي تتغير عندها المادة من الحالة السائلة إلى الغازية (للماء <span class="math-ltr font-bold">$373\text{ K} = 100^\circ\text{C}$</span>).</li>
+                            <li><strong>تفسير ثبات درجة الحرارة:</strong> أثناء تغير الحالة، تُصرف الطاقة الحرارية المكتسبة في تفكيك الروابط وإبعاد الجزيئات عن بعضها (زيادة طاقة الوضع الداخلية) <strong>دون زيادة سرعتها أو طاقتها الحركية</strong>.</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- البطاقة 2: الحرارة الكامنة للانصهار والتبخر -->
+                <article class="bg-white dark:bg-navy-900 rounded-2xl p-6 shadow-md border border-slate-200 dark:border-navy-700 hover:border-sky-500 transition">
+                    <div class="flex items-center justify-between border-b border-slate-100 dark:border-navy-800 pb-3 mb-4">
+                        <h3 class="text-lg font-extrabold text-navy-900 dark:text-gold-400 flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-lg bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold">2</span>
+                            الحرارة الكامنة للانصهار والتبخر (ص 179 - 180)
+                        </h3>
+                        <span class="text-xs font-bold bg-slate-100 dark:bg-navy-800 px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-300">Latent Heat</span>
+                    </div>
+                    <div class="space-y-3 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+                        <div class="bg-slate-50 dark:bg-navy-800/80 p-3.5 rounded-xl border-r-4 border-sky-500">
+                            <p class="font-bold text-navy-900 dark:text-sky-300">الحرارة الكامنة للانصهار ($H_f$):</p>
+                            <p class="text-sm">كمية الطاقة الحرارية اللازمة لانصهار $1\text{ kg}$ من المادة الصلبة عند درجة انصهارها. للماء: <span class="math-ltr font-bold text-sky-600 dark:text-sky-400">$H_f = 3.34 \times 10^5\text{ J/kg}$</span></p>
+                            <div class="mt-1 font-bold text-center bg-white dark:bg-navy-950 py-1.5 rounded-lg border border-slate-200 dark:border-navy-700 math-ltr">
+                                $Q = \pm m H_f$
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 dark:bg-navy-800/80 p-3.5 rounded-xl border-r-4 border-gold-500">
+                            <p class="font-bold text-navy-900 dark:text-gold-400">الحرارة الكامنة للتبخر ($H_v$):</p>
+                            <p class="text-sm">كمية الطاقة الحرارية اللازمة لتبخير $1\text{ kg}$ من السائل عند درجة غليانه. للماء: <span class="math-ltr font-bold text-amber-600 dark:text-gold-400">$H_v = 2.26 \times 10^6\text{ J/kg}$</span></p>
+                            <div class="mt-1 font-bold text-center bg-white dark:bg-navy-950 py-1.5 rounded-lg border border-slate-200 dark:border-navy-700 math-ltr">
+                                $Q = \pm m H_v$
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 text-xs font-bold pt-1">
+                            <span class="bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300 px-3 py-1 rounded-full">
+                                $+Q$: انصهار أو تبخر (يمتص حرارة)
+                            </span>
+                            <span class="bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-300 px-3 py-1 rounded-full">
+                                $-Q$: تجمد أو تكثف (يفقد حرارة)
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- البطاقة 3: القانون الأول في الديناميكا الحرارية -->
+                <article class="bg-white dark:bg-navy-900 rounded-2xl p-6 shadow-md border border-slate-200 dark:border-navy-700 hover:border-sky-500 transition">
+                    <div class="flex items-center justify-between border-b border-slate-100 dark:border-navy-800 pb-3 mb-4">
+                        <h3 class="text-lg font-extrabold text-navy-900 dark:text-gold-400 flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">3</span>
+                            القانون الأول في الديناميكا الحرارية (ص 182)
+                        </h3>
+                        <span class="text-xs font-bold bg-slate-100 dark:bg-navy-800 px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-300">1st Law</span>
+                    </div>
+                    <div class="space-y-3 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+                        <p><strong>نص القانون:</strong> التغير في الطاقة الحرارية ($\Delta U$) لجسم ما يساوي كمية الحرارة ($Q$) المضافة إلى الجسم مطروحاً منها الشغل ($W$) الذي يبذله الجسم. (يُعد صورة أخرى لقانون <strong>حفظ الطاقة</strong>).</p>
+                        
+                        <div class="bg-navy-900 text-white p-3.5 rounded-xl text-center shadow-inner">
+                            <span class="text-xl font-extrabold text-gold-400 math-ltr">$\Delta U = Q - W$</span>
+                            <p class="text-xs text-sky-300 mt-1">تقاس جميع الكميات ($\Delta U, Q, W$) بوحدة الجول ($\text{J}$)</p>
+                        </div>
+
+                        <!-- جدول قاعدة الإشارات للتحصيلي -->
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs sm:text-sm text-center border-collapse rounded-xl overflow-hidden">
+                                <thead>
+                                    <tr class="bg-slate-200 dark:bg-navy-800 text-navy-900 dark:text-gold-400">
+                                        <th class="p-2 border border-slate-300 dark:border-navy-700">الكمية</th>
+                                        <th class="p-2 border border-slate-300 dark:border-navy-700 text-emerald-700 dark:text-emerald-400">موجبة ($+$)</th>
+                                        <th class="p-2 border border-slate-300 dark:border-navy-700 text-rose-700 dark:text-rose-400">سالبة ($-$)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="p-2 border border-slate-300 dark:border-navy-700 font-bold">الحرارة ($Q$)</td>
+                                        <td class="p-2 border border-slate-300 dark:border-navy-700">يمتص النظام حرارة (تسخين)</td>
+                                        <td class="p-2 border border-slate-300 dark:border-navy-700">يفقد النظام حرارة (تبريد)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2 border border-slate-300 dark:border-navy-700 font-bold">الشغل ($W$)</td>
+                                        <td class="p-2 border border-slate-300 dark:border-navy-700">النظام يبذل شغلاً (يتمدد الغاز)</td>
+                                        <td class="p-2 border border-slate-300 dark:border-navy-700">يُبذل شغل على النظام (ينضغط/طرق/تحريك)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- البطاقة 4: المحركات الحرارية والمبردات والقانون الثاني والإنتروبي -->
+                <article class="bg-white dark:bg-navy-900 rounded-2xl p-6 shadow-md border border-slate-200 dark:border-navy-700 hover:border-sky-500 transition">
+                    <div class="flex items-center justify-between border-b border-slate-100 dark:border-navy-800 pb-3 mb-4">
+                        <h3 class="text-lg font-extrabold text-navy-900 dark:text-gold-400 flex items-center gap-2">
+                            <span class="w-8 h-8 rounded-lg bg-purple-100 dark:bg-purple-900/40 text-purple-600 dark:text-purple-400 flex items-center justify-center font-bold">4</span>
+                            المحركات الحرارية والقانون الثاني والإنتروبي (ص 183 - 185)
+                        </h3>
+                        <span class="text-xs font-bold bg-slate-100 dark:bg-navy-800 px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-300">2nd Law & Entropy</span>
+                    </div>
+                    <div class="space-y-3 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
+                        <ul class="space-y-2.5 pr-4 list-disc marker:text-sky-500">
+                            <li><strong>المحرك الحراري:</strong> أداة قادرة على تحويل الطاقة الحرارية إلى طاقة ميكانيكية (شغل) بصورة مستمرة.
+                                <div class="bg-slate-100 dark:bg-navy-800 p-2 rounded-lg mt-1 text-center font-bold text-xs sm:text-sm math-ltr">
+                                    $W = Q_H - Q_L \quad | \quad \text{Efficiency } (e) = \frac{W}{Q_H} = \frac{Q_H - Q_L}{Q_H}$
+                                </div>
+                            </li>
+                            <li><strong>المبردات (الثلاجات) والمضخات الحرارية:</strong> تنقل الحرارة من الجسم الأبرد ($T_L$) إلى الجسم الأسخن ($T_H$) <strong>ببذل شغل ميكانيكي ($W$)</strong> بواسطة المحرك/الضاغط: <span class="math-ltr font-bold">$Q_H = Q_L + W$</span>. (المضخة الحرارية مبرد يعمل في اتجاهين للتبريد صيفاً والتدفئة شتاءً).</li>
+                            <li><strong>القانون الثاني في الديناميكا الحرارية:</strong> العمليات الطبيعية تجري في اتجاه المحافظة على الإنتروبي الكلي للكون أو زيادته (تنتقل الحرارة تلقائياً من الساخن إلى البارد وليس العكس).</li>
+                            <li><strong>الإنتروبي (Entropy - $\Delta S$):</strong> مقياس للفوضى (عدم الانتظام) في النظام. يزداد الإنتروبي عند إضافة حرارة أو تحول المادة من صلب إلى سائل إلى غاز، ويقل عند التبريد والتكثف.</li>
+                        </ul>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- التبويب الثاني: قسم الرسومات البيانية والتوضيحية التفاعلية  -->
+        <!-- ========================================================= -->
+        <section id="tab-diagrams" class="tab-content hidden space-y-8">
+
+            <!-- الرسم التفاعلي 1: منحنى التسخين للماء (الشكل 6-10 ص 178) -->
+            <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 sm:p-7 shadow-lg border border-slate-200 dark:border-navy-700">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-200 dark:border-navy-800 pb-4 mb-6">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-sky-600 dark:text-sky-400">الشكل 6-10 (صفحة 178) — تفاعلي</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900 dark:text-white mt-0.5">منحنى التسخين لتحول $1\text{ g}$ من الجليد إلى بخار</h2>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button onclick="selectCurveStage('AB')" id="stage-btn-AB" class="curve-stage-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white shadow">A-B جليد</button>
+                        <button onclick="selectCurveStage('BC')" id="stage-btn-BC" class="curve-stage-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 dark:bg-navy-800 text-slate-700 dark:text-slate-200">B-C انصهار</button>
+                        <button onclick="selectCurveStage('CD')" id="stage-btn-CD" class="curve-stage-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 dark:bg-navy-800 text-slate-700 dark:text-slate-200">C-D ماء</button>
+                        <button onclick="selectCurveStage('DE')" id="stage-btn-DE" class="curve-stage-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 dark:bg-navy-800 text-slate-700 dark:text-slate-200">D-E تبخر</button>
+                        <button onclick="selectCurveStage('EF')" id="stage-btn-EF" class="curve-stage-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-200 dark:bg-navy-800 text-slate-700 dark:text-slate-200">بعد E بخار</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <!-- لوحة SVG لمنحنى التسخين -->
+                    <div class="lg:col-span-7 bg-slate-50 dark:bg-navy-950 rounded-2xl p-3 sm:p-4 border border-slate-200 dark:border-navy-800">
+                        <svg viewBox="0 0 620 380" class="w-full h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- شبكة خلفية -->
+                            <g stroke="#94a3b8" stroke-width="0.5" stroke-dasharray="4 4" opacity="0.35">
+                                <line x1="80" y1="60" x2="590" y2="60"/>
+                                <line x1="80" y1="150" x2="590" y2="150"/>
+                                <line x1="80" y1="240" x2="590" y2="240"/>
+                                <line x1="80" y1="300" x2="590" y2="300"/>
+                            </g>
+
+                            <!-- تظليل المناطق أسفل المنحنى -->
+                            <polygon id="area-AB" points="80,320 80,300 130,240 130,320" fill="#38bdf8" opacity="0.25" class="cursor-pointer transition-opacity" onclick="selectCurveStage('AB')"/>
+                            <polygon id="area-BC" points="130,320 130,240 240,240 240,320" fill="#60a5fa" opacity="0.25" class="cursor-pointer transition-opacity" onclick="selectCurveStage('BC')"/>
+                            <polygon id="area-CD" points="240,320 240,240 380,60 380,320" fill="#34d399" opacity="0.25" class="cursor-pointer transition-opacity" onclick="selectCurveStage('CD')"/>
+                            <polygon id="area-DE" points="380,320 380,60 510,60 510,320" fill="#fbbf24" opacity="0.25" class="cursor-pointer transition-opacity" onclick="selectCurveStage('DE')"/>
+                            <polygon id="area-EF" points="510,320 510,60 575,20 575,320" fill="#f87171" opacity="0.25" class="cursor-pointer transition-opacity" onclick="selectCurveStage('EF')"/>
+
+                            <!-- المحاور -->
+                            <line x1="80" y1="20" x2="80" y2="325" stroke="currentColor" stroke-width="2.5"/>
+                            <line x1="75" y1="320" x2="595" y2="320" stroke="currentColor" stroke-width="2.5"/>
+
+                            <!-- تسميات محور درجة الحرارة (K) -->
+                            <g fill="currentColor" font-size="13" font-weight="bold" text-anchor="end">
+                                <text x="70" y="65">373</text>
+                                <text x="70" y="155">323</text>
+                                <text x="70" y="245">273</text>
+                                <text x="70" y="305">243</text>
+                            </g>
+                            <text x="22" y="175" fill="currentColor" font-size="14" font-weight="bold" transform="rotate(-90 22 175)" text-anchor="middle">درجة الحرارة (K)</text>
+
+                            <!-- تسميات محور كمية الحرارة (J) -->
+                            <g fill="currentColor" font-size="12" font-weight="bold" text-anchor="middle">
+                                <text x="130" y="340">61.7</text>
+                                <text x="240" y="340">395.7</text>
+                                <text x="380" y="340">813.7</text>
+                                <text x="510" y="340">3073</text>
+                                <text x="340" y="368" font-size="14">كمية الحرارة المكتسبة Q (J)</text>
+                            </g>
+
+                            <!-- خطوط المنحنى التفاعلية -->
+                            <line id="line-AB" x1="80" y1="300" x2="130" y2="240" stroke="#0284c7" stroke-width="6" stroke-linecap="round" class="cursor-pointer" onclick="selectCurveStage('AB')"/>
+                            <line id="line-BC" x1="130" y1="240" x2="240" y2="240" stroke="#2563eb" stroke-width="6" stroke-linecap="round" class="cursor-pointer" onclick="selectCurveStage('BC')"/>
+                            <line id="line-CD" x1="240" y1="240" x2="380" y2="60" stroke="#059669" stroke-width="6" stroke-linecap="round" class="cursor-pointer" onclick="selectCurveStage('CD')"/>
+                            <line id="line-DE" x1="380" y1="60" x2="510" y2="60" stroke="#d97706" stroke-width="6" stroke-linecap="round" class="cursor-pointer" onclick="selectCurveStage('DE')"/>
+                            <line id="line-EF" x1="510" y1="60" x2="575" y2="20" stroke="#dc2626" stroke-width="6" stroke-linecap="round" class="cursor-pointer" onclick="selectCurveStage('EF')"/>
+
+                            <!-- النقاط A, B, C, D, E -->
+                            <g font-size="14" font-weight="900">
+                                <circle cx="80" cy="300" r="6" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+                                <text x="92" y="308" fill="currentColor">A</text>
+
+                                <circle cx="130" cy="240" r="6" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+                                <text x="122" y="226" fill="currentColor">B</text>
+
+                                <circle cx="240" cy="240" r="6" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+                                <text x="232" y="226" fill="currentColor">C</text>
+
+                                <circle cx="380" cy="60" r="6" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+                                <text x="372" y="46" fill="currentColor">D</text>
+
+                                <circle cx="510" cy="60" r="6" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+                                <text x="515" y="48" fill="currentColor">E</text>
+                            </g>
+
+                            <!-- تسميات الحالات داخل المناطق -->
+                            <g font-size="13" font-weight="bold" text-anchor="middle" fill="currentColor">
+                                <text x="185" y="285">ماء + جليد</text>
+                                <text x="315" y="210">ماء سائل</text>
+                                <text x="445" y="185">ماء + بخار</text>
+                                <text x="545" y="185">بخار</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- بطاقة شرح المرحلة المختارة -->
+                    <div id="curve-info-card" class="lg:col-span-5 bg-gradient-to-br from-slate-100 to-sky-50 dark:from-navy-800 dark:to-navy-950 p-5 sm:p-6 rounded-2xl border-2 border-sky-500/40 shadow-inner space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span id="stage-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-sky-600 text-white">المرحلة A - B</span>
+                            <span id="stage-temp" class="text-sm font-bold text-slate-600 dark:text-sky-300 math-ltr">$243\text{ K} \rightarrow 273\text{ K}$</span>
+                        </div>
+                        <h3 id="stage-title" class="text-xl font-extrabold text-navy-900 dark:text-gold-400">تسخين الجليد (الحالة الصلبة)</h3>
+                        <p id="stage-desc" class="text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-200">
+                            تكتسب جزيئات الجليد طاقة حرارية فتزداد سرعتها وطاقتها الحركية، وبالتالي ترتفع درجة حرارتها تدريجياً من $243\text{ K}$ حتى تصل إلى درجة الانصهار $273\text{ K}$.
+                        </p>
+                        <div class="bg-white dark:bg-navy-900 p-3.5 rounded-xl border border-slate-200 dark:border-navy-700 space-y-2 text-xs sm:text-sm">
+                            <div class="flex justify-between">
+                                <span class="font-bold text-slate-500 dark:text-slate-400">القانون المستخدم:</span>
+                                <span id="stage-formula" class="font-extrabold text-sky-600 dark:text-sky-400 math-ltr">$Q = m C_{\text{ice}} \Delta T$</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="font-bold text-slate-500 dark:text-slate-400">الطاقة المتغيرة:</span>
+                                <span id="stage-energy" class="font-bold text-emerald-600 dark:text-emerald-400">تزداد الطاقة الحركية للجزيئات</span>
+                            </div>
+                            <div class="pt-2 border-t border-slate-100 dark:border-navy-800 text-amber-700 dark:text-gold-300 font-semibold">
+                                <i class="fa-solid fa-lightbulb ml-1"></i>
+                                <span id="stage-tip">ميل الخط يمثل مقلوب الحرارة النوعية للجليد ($1/mC$).</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الرسم التفاعلي 2 و 3: المحرك الحراري vs المبرد + الإنتروبي -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+                <!-- مخطط تدفق الطاقة (المحرك الحراري vs المبرد) -->
+                <div class="bg-white dark:bg-navy-900 rounded-2xl p-6 shadow-lg border border-slate-200 dark:border-navy-700 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <div>
+                                <span class="text-xs font-bold text-gold-600 dark:text-gold-400">الشكل 6-11 و 6-13 (ص 183 - 184)</span>
+                                <h3 class="text-lg font-extrabold text-navy-900 dark:text-white">مخطط تدفق الطاقة الحرارية</h3>
+                            </div>
+                            <div class="inline-flex rounded-xl bg-slate-100 dark:bg-navy-800 p-1">
+                                <button onclick="setThermalDevice('engine')" id="dev-engine-btn" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-navy-900 text-gold-400 shadow transition">محرك حراري</button>
+                                <button onclick="setThermalDevice('fridge')" id="dev-fridge-btn" class="px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-300 transition">مبرد (ثلاجة)</button>
+                            </div>
+                        </div>
+
+                        <!-- رسم SVG تفاعلي متحرك لتدفق الحرارة -->
+                        <div class="bg-slate-50 dark:bg-navy-950 rounded-2xl p-4 border border-slate-200 dark:border-navy-800 flex justify-center">
+                            <svg id="device-svg" viewBox="0 0 380 310" class="w-full max-w-sm h-auto" xmlns="http://www.w3.org/2000/svg">
+                                <!-- المستودع الساخن TH -->
+                                <rect x="70" y="15" width="240" height="52" rx="12" fill="#ef4444" opacity="0.9"/>
+                                <text x="190" y="40" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle">مستودع ساخن عند درجة حرارة T_H</text>
+                                <text x="190" y="58" fill="#fef08a" font-size="12" font-weight="bold" text-anchor="middle">(مصدر الحرارة المرتفعة)</text>
+
+                                <!-- السهم العلوي QH -->
+                                <line id="arrow-qh" x1="190" y1="70" x2="190" y2="118" stroke="#ef4444" stroke-width="6" class="flow-line"/>
+                                <polygon id="head-qh" points="190,126 180,110 200,110" fill="#ef4444"/>
+                                <text id="label-qh" x="155" y="102" fill="#ef4444" font-size="15" font-weight="900">Q_H</text>
+
+                                <!-- الجهاز المركزي (محرك أو مبرد) -->
+                                <circle cx="190" cy="158" r="36" fill="#0f234d" stroke="#d4af37" stroke-width="4"/>
+                                <text id="device-circle-text" x="190" y="155" fill="#fbbf24" font-size="13" font-weight="bold" text-anchor="middle">محرك</text>
+                                <text id="device-circle-sub" x="190" y="172" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">حراري</text>
+
+                                <!-- السهم الجانبي للشغل W -->
+                                <line id="arrow-w" x1="228" y1="158" x2="310" y2="158" stroke="#10b981" stroke-width="6" class="flow-line"/>
+                                <polygon id="head-w" points="320,158 304,148 304,168" fill="#10b981"/>
+                                <text id="label-w" x="342" y="163" fill="#10b981" font-size="16" font-weight="900">W</text>
+
+                                <!-- السهم السفلي QL -->
+                                <line id="arrow-ql" x1="190" y1="196" x2="190" y2="236" stroke="#3b82f6" stroke-width="6" class="flow-line"/>
+                                <polygon id="head-ql" points="190,244 180,228 200,228" fill="#3b82f6"/>
+                                <text id="label-ql" x="155" y="225" fill="#3b82f6" font-size="15" font-weight="900">Q_L</text>
+
+                                <!-- المستودع البارد TL -->
+                                <rect x="70" y="246" width="240" height="52" rx="12" fill="#2563eb" opacity="0.9"/>
+                                <text x="190" y="271" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle">مستودع بارد عند درجة حرارة T_L</text>
+                                <text x="190" y="289" fill="#bae6fd" font-size="12" font-weight="bold" text-anchor="middle">(مستقبل/مصرف الحرارة المنخفضة)</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div id="device-caption" class="mt-4 bg-slate-100 dark:bg-navy-800 p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed">
+                        <strong class="text-navy-900 dark:text-gold-400">المحرك الحراري:</strong> يمتص حرارة $Q_H$ من المستودع الساخن، ويحول جزءاً منها إلى شغل ميكانيكي نافع $W$، ويطرد الحرارة الضائعة $Q_L$ إلى المستودع البارد (<span class="math-ltr font-bold">$Q_H = W + Q_L$</span>).
+                    </div>
+                </div>
+
+                <!-- مخطط القانون الثاني والإنتروبي (الشكل 6-14 ص 185) -->
+                <div class="bg-white dark:bg-navy-900 rounded-2xl p-6 shadow-lg border border-slate-200 dark:border-navy-700 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-purple-600 dark:text-purple-400">الشكل 6-14 (صفحة 185)</span>
+                        <h3 class="text-lg font-extrabold text-navy-900 dark:text-white mb-4">العمليات التلقائية والإنتروبي (Entropy)</h3>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <!-- عملية تلقائية -->
+                            <div class="bg-emerald-50 dark:bg-emerald-950/30 border-2 border-emerald-500/40 rounded-2xl p-4 text-center">
+                                <span class="inline-block bg-emerald-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-full mb-2">
+                                    <i class="fa-solid fa-check ml-1"></i> عملية تحدث تلقائياً
+                                </span>
+                                <svg viewBox="0 0 200 130" class="w-full h-auto my-2">
+                                    <rect x="10" y="10" width="90" height="65" rx="8" fill="#fbbf24"/>
+                                    <rect x="100" y="10" width="90" height="65" rx="8" fill="#60a5fa"/>
+                                    <text x="55" y="35" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">حار</text>
+                                    <text x="145" y="35" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">بارد</text>
+                                    <!-- سهم انتقال الحرارة من الحار للبارد -->
+                                    <path d="M80 52 L115 52 L115 44 L132 56 L115 68 L115 60 L80 60 Z" fill="#dc2626"/>
+                                    <text x="100" y="96" font-size="11" font-weight="bold" fill="currentColor" text-anchor="middle">انتظام أقل ← فوضى أكبر</text>
+                                    <text x="100" y="114" font-size="12" font-weight="900" fill="#059669" text-anchor="middle">يزداد الإنتروبي ($\Delta S > 0$)</text>
+                                </svg>
+                                <p class="text-xs text-slate-700 dark:text-slate-300">تحقق القانون الأول <strong>والثاني</strong> معاً؛ تنتقل الحرارة تلقائياً من الساخن للبارد وتزداد الفوضى.</p>
+                            </div>
+
+                            <!-- عملية غير تلقائية -->
+                            <div class="bg-rose-50 dark:bg-rose-950/30 border-2 border-rose-500/40 rounded-2xl p-4 text-center">
+                                <span class="inline-block bg-rose-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-full mb-2">
+                                    <i class="fa-solid fa-xmark ml-1"></i> لا تحدث تلقائياً
+                                </span>
+                                <svg viewBox="0 0 200 130" class="w-full h-auto my-2">
+                                    <rect x="10" y="10" width="90" height="65" rx="8" fill="#fbbf24"/>
+                                    <rect x="100" y="10" width="90" height="65" rx="8" fill="#60a5fa"/>
+                                    <text x="55" y="35" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">حار</text>
+                                    <text x="145" y="35" font-size="13" font-weight="bold" fill="#0f172a" text-anchor="middle">بارد</text>
+                                    <!-- سهم انتقال الحرارة من البارد للحار (ممنوع تلقائياً) -->
+                                    <path d="M120 52 L85 52 L85 44 L68 56 L85 68 L85 60 L120 60 Z" fill="#9333ea"/>
+                                    <line x1="85" y1="42" x2="115" y2="70" stroke="#dc2626" stroke-width="4"/>
+                                    <text x="100" y="96" font-size="11" font-weight="bold" fill="currentColor" text-anchor="middle">تحقق حفظ الطاقة (الأول)</text>
+                                    <text x="100" y="114" font-size="12" font-weight="900" fill="#e11d48" text-anchor="middle">تخالف القانون الثاني!</text>
+                                </svg>
+                                <p class="text-xs text-slate-700 dark:text-slate-300">لا يمكن للحرارة الانتقال من البارد إلى الساخن تلقائياً دون بذل شغل خارجي (كما في الثلاجة).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800 p-3.5 rounded-xl text-xs sm:text-sm">
+                        <strong class="text-purple-800 dark:text-purple-300"><i class="fa-solid fa-atom ml-1"></i> قاعدة التحصيلي للإنتروبي:</strong>
+                        عند انصهار الجليد أو تبخر الماء أو تمدد الغاز، تتباعد الجزيئات وتزداد عشوائيتها، لذا <strong>يزداد الإنتروبي</strong>. أما عند التجمد أو التكثف، <strong>يقل إنتروبي النظام</strong> (بينما يزداد إنتروبي المحيط).
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- التبويب الثالث: التدريب التفاعلي على القوانين والمسائل       -->
+        <!-- ========================================================= -->
+        <section id="tab-practice" class="tab-content hidden space-y-8">
+
+            <!-- مختبر الحاسبات الفيزيائية التفاعلية -->
+            <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 sm:p-7 shadow-lg border border-slate-200 dark:border-navy-700">
+                <div class="flex items-center gap-3 border-b border-slate-200 dark:border-navy-800 pb-4 mb-6">
+                    <div class="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center text-lg shadow">
+                        <i class="fa-solid fa-flask"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-extrabold text-navy-900 dark:text-gold-400">مختبر القوانين الفيزيائية التفاعلي</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">جرّب تغيير المعطيات وشاهد خطوات التعويض والنتيجة النهائية فوراً</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                    <!-- الحاسبة 1: الطاقة الحرارية وتغيرات الحالة للماء -->
+                    <div class="bg-slate-50 dark:bg-navy-800/70 rounded-2xl p-5 border border-slate-200 dark:border-navy-700 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-extrabold text-base text-sky-700 dark:text-sky-400 mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-temperature-arrow-up"></i>
+                                1. حاسبة الطاقة وتغير الحالة (للماء)
+                            </h3>
+                            <div class="space-y-3 text-sm">
+                                <div>
+                                    <label class="block font-bold mb-1">اختر العملية:</label>
+                                    <select id="calc1-type" class="w-full p-2.5 rounded-xl bg-white dark:bg-navy-950 border border-slate-300 dark:border-navy-700 font-semibold">
+                                        <option value="melt">انصهار جليد عند 0°C (Q = m·Hf)</option>
+                                        <option value="boil">تبخر ماء عند 100°C (Q = m·Hv)</option>
+                                        <option value="melt_heat">صهر جليد 0°C وتسخين الماء لـ Tf</option>
+                                        <option value="full">تحويل جليد Ti إلى بخار Tf (شامل)</option>
+                                    </select>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <div>
+                                        <label class="block text-xs font-bold mb-1">الكتلة (kg)</label>
+                                        <input type="number" id="calc1-m" value="1.5" step="0.1" class="w-full p-2 rounded-xl bg-white dark:bg-navy-950 border border-slate-300 dark:border-navy-700 text-center font-bold">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold mb-1">Ti (°C)</label>
+                                        <input type="number" id="calc1-ti" value="0" class="w-full p-2 rounded-xl bg-white dark:bg-navy-950 border border-slate-300 dark:border-navy-700 text-center font-bold">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold mb-1">Tf (°C)</label>
+                                        <input type="number" id="calc1-tf" value="70" class="w-full p-2 rounded-xl bg-white dark:bg-navy-950 border border-slate-300 dark:border-navy-700 text-center font-bold">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-200 dark:border-navy-700">
+                            <button onclick="calculatePhaseEnergy()" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-sm shadow transition">
+                                احسب الطاقة الحرارية Q
+                            </button>
+                            <div id="calc1-res" class="mt-3 p-3 rounded-xl bg-white dark:bg-navy-950 border border-sky-200 dark:border-navy-700 text-xs sm:text-sm font-bold text-center text-navy-900 dark:text-gold-400">
+                                اضغط "احسب" لعرض النتيجة بالجول والكيلوجول
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- الحاسبة 2: القانون الأول في الديناميكا الحرارية -->
+                    <div class="bg-slate-50 dark:bg-navy-800/70 rounded-2xl p-5 border border-slate-200 dark:border-navy-700 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-extrabold text-base text-emerald-700 dark:text-emerald-400 mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-fire-flame-curved"></i>
+                                2. حاسبة القانون الأول ($\Delta U = Q - W$)
+                            </h3>
+                            <div class="space-y-3 text-sm">
+                                <div>
+                                    <label class="block text-xs font-bold mb-1">كمية الحرارة Q (بالجول J):</label>
+                                    <div class="flex gap-2">
+                                        <select id="calc2-qsign" class="p-2 rounded-xl bg-white dark:bg-navy-950 border border-slate-300 dark:border-navy-700 text-xs font-bold">
+                                            <option value="1">يمتص (+Q)</option>
+                                            <option value="-1">يفقد (-Q)</option>
+                                        </select>
+                                        <input type="number" id="calc2-q" value="75" class="w-full p-2 rounded-xl bg-white dark:bg-navy-950 border border-slate-300 dark:border-navy-700 text-center font-bold">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1">الشغل W (بالجول J):</label>
+                                    <div class="flex gap-2">
+                                        <select id="calc2-wsign" class="p-2 rounded-xl bg-white dark:bg-navy-950 border border-slate-300 dark:border-navy-700 text-xs font-bold">
+                                            <option value="1">يبذله النظام (+W)</option>
+                                            <option value="-1">يُبذل عليه (-W)</option>
+                                        </select>
+                                        <input type="number" id="calc2-w" value="30" class="w-full p-2 rounded-xl bg-white dark:bg-navy-950 border border-slate-300 dark:border-navy-700 text-center font-bold">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-200 dark:border-navy-700">
+                            <button onclick="calculateFirstLaw()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow transition">
+                                احسب التغير في الطاقة ($\Delta U$)
+                            </button>
+                            <div id="calc2-res" class="mt-3 p-3 rounded-xl bg-white dark:bg-navy-950 border border-emerald-200 dark:border-navy-700 text-xs sm:text-sm font-bold text-center text-navy-900 dark:text-emerald-400">
+                                $\Delta U = 75 - 30 = +45\text{ J}$ (تزداد الطاقة الداخلية)
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- الحاسبة 3: كفاءة المحرك الحراري -->
+                    <div class="bg-slate-50 dark:bg-navy-800/70 rounded-2xl p-5 border border-slate-200 dark:border-navy-700 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-extrabold text-base text-amber-700 dark:text-gold-400 mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-gears"></i>
+                                3. حاسبة المحرك الحراري والكفاءة
+                            </h3>
+                            <div class="space-y-3 text-sm">
+                                <div>
+                                    <label class="block text-xs font-bold mb-1">الحرارة الممتصة من المستودع الساخن $Q_H$ (J):</label>
+                                    <input type="number" id="calc3-qh" value="1000" class="w-full p-2 rounded-xl bg-white dark:bg-navy-950 border border-slate-300 dark:border-navy-700 text-center font-bold">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1">الحرارة المطرودة للمستودع البارد $Q_L$ (J):</label>
+                                    <input type="number" id="calc3-ql" value="650" class="w-full p-2 rounded-xl bg-white dark:bg-navy-950 border border-slate-300 dark:border-navy-700 text-center font-bold">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-slate-200 dark:border-navy-700">
+                            <button onclick="calculateEngineEfficiency()" class="w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-extrabold text-sm shadow transition">
+                                احسب الشغل $W$ والكفاءة $e\%$
+                            </button>
+                            <div id="calc3-res" class="mt-3 p-3 rounded-xl bg-white dark:bg-navy-950 border border-amber-200 dark:border-navy-700 text-xs sm:text-sm font-bold text-center text-navy-900 dark:text-gold-400">
+                                $W = 350\text{ J}$ | الكفاءة $e = 35\%$
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- مسائل الكتاب المدرسي والتحصيلي المحلولة خطوة بخطوة -->
+            <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-xl font-extrabold text-navy-900 dark:text-gold-400 flex items-center gap-2">
+                        <i class="fa-solid fa-pen-to-square text-sky-500"></i>
+                        مسائل الكتاب التدريبية (ص 181 - 185) مع الحلول النموذجية
+                    </h2>
+                    <span class="text-xs font-bold bg-gold-500/20 text-gold-700 dark:text-gold-300 px-3 py-1 rounded-full">انقر لإظهار الحل</span>
+                </div>
+
+                <div id="problems-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- يتم تعبئتها ديناميكياً عبر JS لضمان الدقة والوضوح -->
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- التبويب الرابع: الاختبارات التدريبية التحصيلية + الشهادة    -->
+        <!-- ========================================================= -->
+        <section id="tab-quiz" class="tab-content hidden space-y-6">
+
+            <!-- شاشة البداية للاختبار التحصيلي -->
+            <div id="quiz-start-screen" class="bg-white dark:bg-navy-900 rounded-2xl p-6 sm:p-10 shadow-xl border-2 border-gold-500/40 max-w-3xl mx-auto text-center space-y-6">
+                <div class="w-20 h-20 mx-auto rounded-2xl navy-gradient text-gold-400 flex items-center justify-center text-4xl shadow-lg border-2 border-gold-500">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div>
+                    <span class="bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300 text-xs font-extrabold px-3 py-1 rounded-full">
+                        محاكاة اختبار التحصيلي — مدارس الأنجال الأهلية بالأحساء
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-navy-900 dark:text-white mt-3">
+                        الاختبار التحصيلي الشامل في الديناميكا الحرارية وتغيرات الحالة
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2 max-w-xl mx-auto">
+                        يتكون الاختبار من <strong>15 سؤالاً تحصيلياً منتقى بعناية</strong> تغطي المفاهيم، الرسوم البيانية، والحسابات الذهنية السريعة، مع إصدار شهادة إنجاز فورية باسمك وتوقيع <strong>أ. محمد عمران</strong>.
+                    </p>
+                </div>
+
+                <div class="max-w-md mx-auto text-right">
+                    <label for="student-name-input" class="block text-sm font-extrabold mb-1.5 text-navy-900 dark:text-gold-400">
+                        اكتب اسمك الثلاثي (ليظهر في شهادة التميز):
+                    </label>
+                    <input type="text" id="student-name-input" placeholder="مثال: عبدالله بن محمد السالم" class="w-full p-3.5 rounded-xl bg-slate-50 dark:bg-navy-950 border-2 border-slate-300 dark:border-navy-700 focus:border-gold-500 outline-none font-bold text-center">
+                </div>
+
+                <div class="grid grid-cols-3 gap-3 max-w-md mx-auto text-xs font-bold">
+                    <div class="bg-slate-100 dark:bg-navy-800 p-3 rounded-xl">
+                        <i class="fa-solid fa-list-check text-sky-500 text-lg block mb-1"></i>
+                        15 سؤالاً تحصيلياً
+                    </div>
+                    <div class="bg-slate-100 dark:bg-navy-800 p-3 rounded-xl">
+                        <i class="fa-solid fa-stopwatch text-amber-500 text-lg block mb-1"></i>
+                        15 دقيقة (دقيقة/سؤال)
+                    </div>
+                    <div class="bg-slate-100 dark:bg-navy-800 p-3 rounded-xl">
+                        <i class="fa-solid fa-certificate text-emerald-500 text-lg block mb-1"></i>
+                        شهادة إنجاز فورية
+                    </div>
+                </div>
+
+                <button onclick="startQuiz()" class="px-8 py-3.5 rounded-xl gold-gradient text-navy-950 font-black text-base sm:text-lg shadow-lg hover:scale-105 transition cursor-pointer">
+                    <i class="fa-solid fa-play ml-2"></i> ابدأ الاختبار التحصيلي الآن
+                </button>
+            </div>
+
+            <!-- شاشة الأسئلة التفاعلية -->
+            <div id="quiz-active-screen" class="hidden max-w-4xl mx-auto space-y-5">
+                <!-- شريط المعلومات والوقت والتقدم -->
+                <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 shadow-md border border-slate-200 dark:border-navy-700 flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <span id="quiz-q-counter" class="px-3.5 py-1.5 rounded-xl bg-navy-900 text-gold-400 font-extrabold text-sm">
+                            السؤال 1 من 15
+                        </span>
+                        <span id="quiz-category-badge" class="text-xs font-bold bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300 px-3 py-1 rounded-full">
+                            مفاهيم تغير الحالة
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="flex items-center gap-1.5 font-extrabold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/50 px-3.5 py-1.5 rounded-xl border border-rose-200 dark:border-rose-800">
+                            <i class="fa-regular fa-clock"></i>
+                            <span id="quiz-timer" class="math-ltr">15:00</span>
+                        </div>
+                        <button onclick="finishQuiz()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition">
+                            إنهاء وتسليم الاختبار
+                        </button>
+                    </div>
+                    <!-- شريط التقدم -->
+                    <div class="w-full bg-slate-200 dark:bg-navy-800 h-2.5 rounded-full overflow-hidden">
+                        <div id="quiz-progress-bar" class="gold-gradient h-full transition-all duration-300" style="width: 6.6%"></div>
+                    </div>
+                </div>
+
+                <!-- بطاقة السؤال الحالي -->
+                <div class="bg-white dark:bg-navy-900 rounded-2xl p-6 sm:p-8 shadow-lg border border-slate-200 dark:border-navy-700 space-y-6">
+                    <h3 id="quiz-question-text" class="text-lg sm:text-xl font-extrabold leading-relaxed text-navy-900 dark:text-white">
+                        <!-- نص السؤال -->
+                    </h3>
+
+                    <div id="quiz-options-list" class="space-y-3">
+                        <!-- الخيارات الأربعة -->
+                    </div>
+
+                    <!-- صندوق التغذية الراجعة الفورية -->
+                    <div id="quiz-feedback-box" class="hidden p-4 rounded-xl border-r-4 text-sm leading-relaxed">
+                        <!-- شرح الإجابة الصحيحة -->
+                    </div>
+
+                    <!-- أزرار التنقل -->
+                    <div class="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-navy-800">
+                        <button id="quiz-prev-btn" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-navy-800 text-slate-700 dark:text-slate-200 font-bold text-sm disabled:opacity-40">
+                            <i class="fa-solid fa-arrow-right ml-1"></i> السابق
+                        </button>
+                        <button id="quiz-next-btn" onclick="nextQuestion()" class="px-6 py-2.5 rounded-xl bg-navy-900 dark:bg-gold-500 text-gold-400 dark:text-navy-950 font-extrabold text-sm shadow">
+                            السؤال التالي <i class="fa-solid fa-arrow-left mr-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شاشة النتيجة وشهادة الإنجاز الرقمية -->
+            <div id="quiz-result-screen" class="hidden max-w-4xl mx-auto space-y-6">
+                
+                <!-- بطاقة ملخص النتيجة -->
+                <div class="bg-white dark:bg-navy-900 rounded-2xl p-6 shadow-lg border border-slate-200 dark:border-navy-700 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-xl font-extrabold text-navy-900 dark:text-gold-400">نتيجتك في الاختبار التحصيلي</h3>
+                        <p id="result-summary-text" class="text-sm text-slate-600 dark:text-slate-300 mt-1">أجبت بشكل صحيح على X من 15 سؤالاً</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm flex items-center gap-2 shadow">
+                            <i class="fa-solid fa-print"></i> طباعة / حفظ الشهادة PDF
+                        </button>
+                        <button onclick="resetQuiz()" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-navy-800 text-slate-800 dark:text-white font-bold text-sm">
+                            إعادة الاختبار
+                        </button>
+                    </div>
+                </div>
+
+                <!-- شهادة الإنجاز الرقمية القابلة للطباعة -->
+                <div id="certificate-printable" class="bg-white text-slate-900 rounded-2xl p-6 sm:p-10 shadow-2xl border-8 border-double border-gold-500 relative overflow-hidden">
+                    <!-- زخرفة خلفية خفيفة -->
+                    <div class="absolute inset-0 opacity-5 pointer-events-none flex items-center justify-center">
+                        <i class="fa-solid fa-atom text-[260px] text-navy-900"></i>
+                    </div>
+
+                    <div class="relative z-10 text-center space-y-5">
+                        <div class="flex flex-col sm:flex-row items-center justify-between border-b-2 border-gold-500/50 pb-4 gap-3">
+                            <div class="text-right">
+                                <p class="font-extrabold text-navy-900 text-sm sm:text-base">المملكة العربية السعودية</p>
+                                <p class="font-bold text-slate-600 text-xs sm:text-sm">وزارة التعليم — الإدارة العامة للتعليم بالأحساء</p>
+                                <p class="font-black text-gold-600 text-sm sm:text-base">مدارس الأنجال الأهلية بالأحساء</p>
+                            </div>
+                            <div class="w-16 h-16 rounded-2xl navy-gradient flex items-center justify-center border-2 border-gold-500 shadow">
+                                <i class="fa-solid fa-award text-3xl text-gold-400"></i>
+                            </div>
+                            <div class="text-left">
+                                <p class="font-bold text-slate-600 text-xs sm:text-sm">مادة الفيزياء — تدريب التحصيلي</p>
+                                <p class="font-extrabold text-navy-900 text-xs sm:text-sm">الفصل 6: الطاقة الحرارية</p>
+                                <p id="cert-date" class="text-xs text-slate-500 font-semibold"></p>
+                            </div>
+                        </div>
+
+                        <div class="py-2">
+                            <h2 class="text-2xl sm:text-4xl font-black text-navy-900 tracking-wide">شهادة إتقان وتميز تحصيلي</h2>
+                            <p class="text-sm sm:text-base text-slate-600 mt-2">تشهد منصة الفيزياء التحصيلية بمدارس الأنجال الأهلية بالأحساء بأن الطالب المتميز:</p>
+                            <p id="cert-student-name" class="text-2xl sm:text-3xl font-black text-gold-600 my-3 underline decoration-navy-900/30 underline-offset-8">
+                                اسم الطالب
+                            </p>
+                            <p class="text-sm sm:text-base text-slate-700 max-w-2xl mx-auto leading-relaxed">
+                                قد اجتاز بنجاح الاختبار التدريبي التحصيلي في درس <strong>"تغيرات حالة المادة وقوانين الديناميكا الحرارية"</strong> وحصل على درجة قدرها:
+                            </p>
+                            <div class="inline-block my-3 px-6 py-2 rounded-2xl bg-navy-900 text-gold-400 font-black text-2xl sm:text-3xl shadow">
+                                <span id="cert-score-percent">100%</span>
+                                <span id="cert-grade-label" class="text-sm sm:text-base text-white mr-2">(ممتاز مرتفع)</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-6 border-t border-slate-200 text-xs sm:text-sm">
+                            <div class="text-right">
+                                <p class="text-slate-500 font-bold">ختم المنصة التعليمية</p>
+                                <p class="font-extrabold text-sky-700 mt-1">قسم الفيزياء والعلوم — الأنجال</p>
+                            </div>
+                            <div class="text-left">
+                                <p class="text-slate-500 font-bold">معلم المادة والمشرف العام</p>
+                                <p class="font-black text-navy-900 text-base mt-1">أ. محمد عمران</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مراجعة جميع الأسئلة وإجاباتها -->
+                <div class="bg-white dark:bg-navy-900 rounded-2xl p-6 shadow-lg border border-slate-200 dark:border-navy-700 space-y-4">
+                    <h4 class="text-lg font-extrabold text-navy-900 dark:text-gold-400 border-b border-slate-200 dark:border-navy-800 pb-3">
+                        <i class="fa-solid fa-magnifying-glass-chart ml-1"></i> مراجعة تفصيلية لجميع الأسئلة
+                    </h4>
+                    <div id="quiz-review-list" class="space-y-3 text-sm">
+                        <!-- يتم تعبئتها بعد تسليم الاختبار -->
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ==================== نافذة جدول الثوابت (الجدول 6-2 ص 180) ==================== -->
+    <div id="constants-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-navy-900 rounded-2xl max-w-2xl w-full p-6 shadow-2xl border-2 border-gold-500 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-200 dark:border-navy-700 pb-3">
+                <h3 class="text-lg font-extrabold text-navy-900 dark:text-gold-400">
+                    الجدول 6-2: الحرارة الكامنة للانصهار والتبخر لبعض المواد الشائعة (ص 180)
+                </h3>
+                <button onclick="toggleConstantsModal()" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-300 hover:bg-rose-500 hover:text-white font-bold">
+                    ✕
+                </button>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-xs sm:text-sm text-center border-collapse">
+                    <thead>
+                        <tr class="navy-gradient text-gold-400">
+                            <th class="p-2.5 border border-navy-700">المادة</th>
+                            <th class="p-2.5 border border-navy-700">الحرارة الكامنة للانصهار $H_f$ ($\text{J/kg}$)</th>
+                            <th class="p-2.5 border border-navy-700">الحرارة الكامنة للتبخر $H_v$ ($\text{J/kg}$)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 dark:divide-navy-700">
+                        <tr class="bg-sky-50 dark:bg-sky-900/30 font-extrabold text-sky-900 dark:text-sky-300">
+                            <td class="p-2.5">الماء (الجليد) ★</td>
+                            <td class="p-2.5 math-ltr">$3.34 \times 10^5$</td>
+                            <td class="p-2.5 math-ltr">$2.26 \times 10^6$</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2">النحاس</td>
+                            <td class="p-2 math-ltr">$2.05 \times 10^5$</td>
+                            <td class="p-2 math-ltr">$5.07 \times 10^6$</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2">الزئبق</td>
+                            <td class="p-2 math-ltr">$1.15 \times 10^4$</td>
+                            <td class="p-2 math-ltr">$2.72 \times 10^5$</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2">الذهب</td>
+                            <td class="p-2 math-ltr">$6.30 \times 10^4$</td>
+                            <td class="p-2 math-ltr">$1.64 \times 10^6$</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2">الميثانول</td>
+                            <td class="p-2 math-ltr">$1.09 \times 10^5$</td>
+                            <td class="p-2 math-ltr">$8.78 \times 10^5$</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2">الحديد</td>
+                            <td class="p-2 math-ltr">$2.66 \times 10^5$</td>
+                            <td class="p-2 math-ltr">$6.29 \times 10^6$</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2">الفضة</td>
+                            <td class="p-2 math-ltr">$1.04 \times 10^5$</td>
+                            <td class="p-2 math-ltr">$2.36 \times 10^6$</td>
+                        </tr>
+                        <tr>
+                            <td class="p-2">الرصاص</td>
+                            <td class="p-2 math-ltr">$2.04 \times 10^4$</td>
+                            <td class="p-2 math-ltr">$8.64 \times 10^5$</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+                * ثوابت الحرارة النوعية للماء: الجليد $2060\text{ J/kg}\cdot^\circ\text{C}$، الماء السائل $4180\text{ J/kg}\cdot^\circ\text{C}$، بخار الماء $2020\text{ J/kg}\cdot^\circ\text{C}$.
+            </p>
+        </div>
+    </div>
+
+    <!-- ==================== تذييل الصفحة (FOOTER) ==================== -->
+    <footer class="bg-navy-950 text-slate-300 border-t-2 border-gold-500/40 mt-12 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-atom text-gold-400 text-lg"></i>
+                <span>منصة التدريب التحصيلي في الفيزياء — <strong class="text-white">مدارس الأنجال الأهلية بالأحساء</strong></span>
+            </div>
+            <div class="text-gold-400 font-bold">
+                إعداد وتصميم: أ. محمد عمران — معلم مادة الفيزياء
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== البرمجة التفاعلية (JAVASCRIPT) ==================== -->
+    <script>
+        // 1. إدارة الوضع الليلي/النهاري
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+            html.classList.toggle('dark');
+            if (html.classList.contains('dark')) {
+                icon.classList.replace('fa-moon', 'fa-sun');
+            } else {
+                icon.classList.replace('fa-sun', 'fa-moon');
+            }
+        }
+
+        // 2. إدارة نافذة جدول الثوابت
+        function toggleConstantsModal() {
+            document.getElementById('constants-modal').classList.toggle('hidden');
+        }
+
+        // 3. إدارة التبويبات الرئيسية
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+            });
+            document.getElementById('btn-' + tabId).classList.add('tab-active');
+
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        // 4. بيانات الرسم التفاعلي لمنحنى التسخين (الشكل 6-10)
+        const curveStagesData = {
+            AB: {
+                badge: 'المرحلة A - B',
+                temp: '$243\\text{ K} \\rightarrow 273\\text{ K}$',
+                title: 'تسخين الجليد (الحالة الصلبة)',
+                desc: 'تكتسب جزيئات الجليد طاقة حرارية فتزداد سرعتها وطاقتها الحركية، وبالتالي ترتفع درجة حرارتها تدريجياً من $243\\text{ K}$ حتى تصل إلى درجة الانصهار $273\\text{ K}$ ($0^\\circ\\text{C}$).',
+                formula: '$Q = m C_{\\text{ice}} \\Delta T$',
+                energy: 'تزداد الطاقة الحركية للجزيئات (ترتفع الحرارة)',
+                tip: 'ميل الخط يمثل مقلوب الحرارة النوعية للجليد ($1/mC_{\\text{ice}}$) وهو حاد لأن حرارته النوعية صغيرة ($2060\\text{ J/kg}\\cdot\\text{K}$).'
+            },
+            BC: {
+                badge: 'المرحلة B - C (خط أفقي)',
+                temp: 'ثابتة عند $273\\text{ K}$ ($0^\\circ\\text{C}$)',
+                title: 'عملية الانصهار (جليد + ماء سائل)',
+                desc: 'تثبت درجة الحرارة تماماً عند $273\\text{ K}$! تُصرف الطاقة الحرارية المكتسبة ($334\\text{ J}$ لكل $1\\text{ g}$) في التغلب على قوى الترابط بين جزيئات الجليد وتحويله إلى ماء دون زيادة سرعة الجزيئات.',
+                formula: '$Q = m H_f$',
+                energy: 'تزداد طاقة الوضع الداخلية (تبقى الطاقة الحركية ثابتة)',
+                tip: 'سؤال تحصيلي متكرر: لماذا يثبت الخط بين B و C؟ لأن الطاقة تُستهلك في تفكيك الروابط وتغيير الحالة وليس رفع درجة الحرارة.'
+            },
+            CD: {
+                badge: 'المرحلة C - D',
+                temp: '$273\\text{ K} \\rightarrow 373\\text{ K}$',
+                title: 'تسخين الماء السائل',
+                desc: 'بعد انصهار الجليد تماماً عند C، يؤدي امتصاص المزيد من الطاقة الحرارية إلى زيادة متوسط الطاقة الحركية لجزيئات الماء السائل فترتفع درجة حرارته حتى يصل لدرجة الغليان $373\\text{ K}$ ($100^\\circ\\text{C}$).',
+                formula: '$Q = m C_{\\text{water}} \\Delta T$',
+                energy: 'تزداد الطاقة الحركية للجزيئات',
+                tip: 'لاحظ أن ميل الخط C-D أقل انحداراً من ميل الجليد والبخار؛ لأن الحرارة النوعية للماء ($4180\\text{ J/kg}\\cdot\\text{K}$) أكبر منهما!'
+            },
+            DE: {
+                badge: 'المرحلة D - E (خط أفقي طويل)',
+                temp: 'ثابتة عند $373\\text{ K}$ ($100^\\circ\\text{C}$)',
+                title: 'عملية الغليان والتبخر (ماء + بخار)',
+                desc: 'تثبت درجة الحرارة عند $373\\text{ K}$ وتتحول الطاقة الحرارية المكتسبة ($2260\\text{ J}$ لكل $1\\text{ g}$) إلى تحرير جزيئات السائل تماماً لتصبح غازاً (بخار ماء).',
+                formula: '$Q = m H_v$',
+                energy: 'تزداد طاقة الوضع الداخلية بشكل كبير (الحركية ثابتة)',
+                tip: 'طول الخط D-E أكبر بنحو 6.8 مرة من طول B-C لأن الحرارة الكامنة للتبخر $H_v$ أكبر بكثير من $H_f$.'
+            },
+            EF: {
+                badge: 'المرحلة بعد E',
+                temp: 'أعلى من $373\\text{ K}$',
+                title: 'تسخين بخار الماء (الحالة الغازية)',
+                desc: 'عندما تتحول المادة كلياً إلى غاز عند النقطة E، فإن أي زيادة إضافية في الطاقة الحرارية تزيد من حركة جزيئات البخار وطاقتها الحركية فترتفع درجة حرارته فوق $373\\text{ K}$.',
+                formula: '$Q = m C_{\\text{steam}} \\Delta T$',
+                energy: 'تزداد الطاقة الحركية لجزيئات الغاز',
+                tip: 'يمثل ميل الخط بعد النقطة E مقلوب الحرارة النوعية لبخار الماء ($1/mC_{\\text{steam}}$).'
+            }
+        };
+
+        function selectCurveStage(stageKey) {
+            const data = curveStagesData[stageKey];
+            document.getElementById('stage-badge').textContent = data.badge;
+            document.getElementById('stage-temp').innerHTML = data.temp;
+            document.getElementById('stage-title').textContent = data.title;
+            document.getElementById('stage-desc').innerHTML = data.desc;
+            document.getElementById('stage-formula').innerHTML = data.formula;
+            document.getElementById('stage-energy').textContent = data.energy;
+            document.getElementById('stage-tip').innerHTML = data.tip;
+
+            // تحديث أزرار المراحل
+            document.querySelectorAll('.curve-stage-btn').forEach(btn => {
+                btn.classList.remove('bg-sky-600', 'text-white', 'shadow');
+                btn.classList.add('bg-slate-200', 'dark:bg-navy-800', 'text-slate-700', 'dark:text-slate-200');
+            });
+            const activeBtn = document.getElementById('stage-btn-' + stageKey);
+            activeBtn.classList.remove('bg-slate-200', 'dark:bg-navy-800', 'text-slate-700', 'dark:text-slate-200');
+            activeBtn.classList.add('bg-sky-600', 'text-white', 'shadow');
+
+            // تمييز المنطقة على SVG
+            ['AB', 'BC', 'CD', 'DE', 'EF'].forEach(k => {
+                const area = document.getElementById('area-' + k);
+                const line = document.getElementById('line-' + k);
+                if (k === stageKey) {
+                    area.setAttribute('opacity', '0.55');
+                    line.setAttribute('stroke-width', '9');
+                } else {
+                    area.setAttribute('opacity', '0.18');
+                    line.setAttribute('stroke-width', '5');
+                }
+            });
+
+            if (window.MathJax) {
+                MathJax.typesetPromise([document.getElementById('curve-info-card')]);
+            }
+        }
+
+        // 5. التبديل بين المحرك الحراري والمبرد (الشكل 6-11 و 6-13)
+        function setThermalDevice(type) {
+            const engineBtn = document.getElementById('dev-engine-btn');
+            const fridgeBtn = document.getElementById('dev-fridge-btn');
+            const headQh = document.getElementById('head-qh');
+            const headQl = document.getElementById('head-ql');
+            const headW = document.getElementById('head-w');
+            const cText = document.getElementById('device-circle-text');
+            const cSub = document.getElementById('device-circle-sub');
+            const caption = document.getElementById('device-caption');
+
+            if (type === 'engine') {
+                engineBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-navy-900 text-gold-400 shadow transition';
+                fridgeBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-300 transition';
+
+                // اتجاه الأسهم للمحرك: QH للأسفل، QL للأسفل، W للخارج (يمين)
+                headQh.setAttribute('points', '190,126 180,110 200,110');
+                headQl.setAttribute('points', '190,244 180,228 200,228');
+                headW.setAttribute('points', '320,158 304,148 304,168');
+
+                cText.textContent = 'محرك';
+                cSub.textContent = 'حراري';
+                caption.innerHTML = `<strong class="text-navy-900 dark:text-gold-400">المحرك الحراري (الشكل 6-11):</strong> يمتص حرارة $Q_H$ من المستودع الساخن، ويحول جزءاً منها إلى شغل ميكانيكي نافع $W$، ويطرد الحرارة الضائعة $Q_L$ إلى المستودع البارد (<span class="math-ltr font-bold">$Q_H = W + Q_L$</span>).`;
+            } else {
+                fridgeBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-sky-600 text-white shadow transition';
+                engineBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-300 transition';
+
+                // اتجاه الأسهم للمبرد: QL للأعلى، QH للأعلى، W للداخل (يسار)
+                headQh.setAttribute('points', '190,70 180,86 200,86');
+                headQl.setAttribute('points', '190,196 180,212 200,212');
+                headW.setAttribute('points', '228,158 244,148 244,168');
+
+                cText.textContent = 'مبرد';
+                cSub.textContent = '(ثلاجة)';
+                caption.innerHTML = `<strong class="text-sky-700 dark:text-sky-400">المبرد / الثلاجة (الشكل 6-13):</strong> يُبذل عليه شغل كهربائي/ميكانيكي $W$ فينتزع الحرارة $Q_L$ من المستودع البارد (داخل الثلاجة) ويطرد الحرارة الكلية $Q_H$ إلى الغرفة (<span class="math-ltr font-bold">$Q_H = Q_L + W$</span>).`;
+            }
+            if (window.MathJax) MathJax.typesetPromise([caption]);
+        }
+
+        // 6. الحاسبات التفاعلية في التبويب الثالث
+        function calculatePhaseEnergy() {
+            const type = document.getElementById('calc1-type').value;
+            const m = parseFloat(document.getElementById('calc1-m').value) || 0;
+            const ti = parseFloat(document.getElementById('calc1-ti').value) || 0;
+            const tf = parseFloat(document.getElementById('calc1-tf').value) || 0;
+            const resBox = document.getElementById('calc1-res');
+
+            const Hf = 3.34e5;
+            const Hv = 2.26e6;
+            const C_ice = 2060;
+            const C_water = 4180;
+            const C_steam = 2020;
+
+            let Q = 0;
+            let detail = '';
+
+            if (type === 'melt') {
+                Q = m * Hf;
+                detail = `Q = m·Hf = ${m} × 3.34×10⁵`;
+            } else if (type === 'boil') {
+                Q = m * Hv;
+                detail = `Q = m·Hv = ${m} × 2.26×10⁶`;
+            } else if (type === 'melt_heat') {
+                const q1 = m * Hf;
+                const q2 = m * C_water * (tf - 0);
+                Q = q1 + q2;
+                detail = `صهر (${(q1/1000).toFixed(1)} kJ) + تسخين (${(q2/1000).toFixed(1)} kJ)`;
+            } else if (type === 'full') {
+                // من جليد Ti <= 0 إلى بخار Tf >= 100
+                const qIce = ti < 0 ? m * C_ice * (0 - ti) : 0;
+                const qMelt = m * Hf;
+                const qWater = m * C_water * 100;
+                const qBoil = m * Hv;
+                const qSteam = tf > 100 ? m * C_steam * (tf - 100) : 0;
+                Q = qIce + qMelt + qWater + qBoil + qSteam;
+                detail = `مجموع المراحل الخمس لتحويل الجليد إلى بخار`;
+            }
+
+            resBox.innerHTML = `
+                <div class="text-xs text-slate-500 dark:text-slate-400 mb-1">${detail}</div>
+                <div class="text-base font-black text-sky-600 dark:text-gold-400 math-ltr">
+                    Q = ${Q.toExponential(2)} J  (${(Q / 1000).toFixed(2)} kJ)
+                </div>
+            `;
+        }
+
+        function calculateFirstLaw() {
+            const qSign = parseFloat(document.getElementById('calc2-qsign').value);
+            const qVal = parseFloat(document.getElementById('calc2-q').value) || 0;
+            const wSign = parseFloat(document.getElementById('calc2-wsign').value);
+            const wVal = parseFloat(document.getElementById('calc2-w').value) || 0;
+
+            const Q = qSign * qVal;
+            const W = wSign * wVal;
+            const dU = Q - W;
+
+            let stateText = dU > 0 ? 'تزداد الطاقة الحرارية للنظام' : (dU < 0 ? 'تقل الطاقة الحرارية للنظام' : 'تبقى الطاقة الحرارية ثابتة');
+            document.getElementById('calc2-res').innerHTML = `
+                <div class="math-ltr">ΔU = (${Q}) - (${W}) = <strong>${dU > 0 ? '+' + dU : dU} J</strong></div>
+                <div class="text-xs mt-1 text-slate-600 dark:text-slate-300">${stateText}</div>
+            `;
+        }
+
+        function calculateEngineEfficiency() {
+            const qh = parseFloat(document.getElementById('calc3-qh').value) || 0;
+            const ql = parseFloat(document.getElementById('calc3-ql').value) || 0;
+            const resBox = document.getElementById('calc3-res');
+
+            if (qh <= 0 || ql > qh) {
+                resBox.innerHTML = `<span class="text-rose-500">تنبيه: يجب أن تكون $Q_H > Q_L$ في المحرك الحراري!</span>`;
+                return;
+            }
+            const W = qh - ql;
+            const eff = (W / qh) * 100;
+            resBox.innerHTML = `
+                <div class="math-ltr">W = ${qh} - ${ql} = <strong>${W} J</strong></div>
+                <div class="mt-1 text-amber-600 dark:text-gold-400">الكفاءة: <strong class="math-ltr">${eff.toFixed(1)}%</strong></div>
+            `;
+        }
+
+        // 7. مسائل الكتاب المدرسي التدريبية (ص 181 - 185)
+        const textbookProblems = [
+            {
+                id: 'مثال 3 (ص 181)',
+                title: 'صهر الجليد وتسخين الماء لصنع شراب ساخن',
+                question: 'افترض أنك تخيم في الجبال وتحتاج إلى صهر $1.50\\text{ kg}$ من الجليد عند درجة الحرارة $0.0^\\circ\\text{C}$ وتسخينه إلى درجة حرارة $70.0^\\circ\\text{C}$ لصنع شراب ساخن، فما مقدار كمية الحرارة التي يتطلبها ذلك؟',
+                steps: [
+                    '1) حساب كمية الحرارة اللازمة لصهر الجليد: $Q_{\\text{صهر}} = m H_f = (1.50\\text{ kg})(3.34 \\times 10^5\\text{ J/kg}) = 5.01 \\times 10^5\\text{ J} = 501\\text{ kJ}$',
+                    '2) حساب كمية الحرارة اللازمة لرفع درجة حرارة الماء: $Q_{\\text{تسخين}} = m C \\Delta T = (1.50)(4180)(70.0 - 0.0) = 4.39 \\times 10^5\\text{ J} = 439\\text{ kJ}$',
+                    '3) كمية الحرارة الكلية اللازمة: $Q_{\\text{الكلية}} = 501\\text{ kJ} + 439\\text{ kJ} = 940\\text{ kJ} = 9.40 \\times 10^5\\text{ J}$'
+                ]
+            },
+            {
+                id: 'مسألة 19 (ص 182)',
+                title: 'تحويل جليد بارد إلى ماء دافئ',
+                question: 'ما مقدار كمية الحرارة اللازمة لتحويل كتلة من الجليد مقدارها $1.00 \\times 10^2\\text{ g}$ ($0.100\\text{ kg}$) ودرجة حرارتها $-20.0^\\circ\\text{C}$ إلى ماء درجة حرارته $0.0^\\circ\\text{C}$؟',
+                steps: [
+                    '1) تسخين الجليد من $-20^\\circ\\text{C}$ إلى $0^\\circ\\text{C}$: $Q_1 = m C_{\\text{ice}} \\Delta T = (0.100)(2060)(20.0) = 4.12 \\times 10^3\\text{ J}$',
+                    '2) صهر الجليد عند $0^\\circ\\text{C}$: $Q_2 = m H_f = (0.100)(3.34 \\times 10^5) = 3.34 \\times 10^4\\text{ J}$',
+                    '3) الحرارة الكلية: $Q = Q_1 + Q_2 = 4120 + 33400 = 3.75 \\times 10^4\\text{ J} = 37.5\\text{ kJ}$'
+                ]
+            },
+            {
+                id: 'مسألة 22 (ص 185)',
+                title: 'تمدد بالون غاز عند درجة حرارة ثابتة',
+                question: 'يمتص بالون غاز $75\\text{ J}$ من الحرارة. فإذا تمدد هذا البالون وبقي عند درجة الحرارة نفسها، فما مقدار الشغل الذي بذله البالون في أثناء تمدده؟',
+                steps: [
+                    '1) بما أن درجة الحرارة بقيت ثابتة، فإن التغير في الطاقة الحرارية الداخلية للغاز يساوي صفراً ($\\Delta U = 0$).',
+                    '2) بتطبيق القانون الأول في الديناميكا الحرارية: $\\Delta U = Q - W \\Rightarrow 0 = 75\\text{ J} - W$',
+                    '3) إذن الشغل الذي بذله البالون: $W = 75\\text{ J}$'
+                ]
+            },
+            {
+                id: 'مسألة 23 (ص 185)',
+                title: 'شغل مثقب كهربائي على قالب ألومنيوم',
+                question: 'يثقب مثقب كهربائي فجوة صغيرة في قالب من الألومنيوم كتلته $0.40\\text{ kg}$ فيسخن الألومنيوم بمقدار $5.0^\\circ\\text{C}$. ما مقدار الشغل الذي بذله المثقب؟ (علماً أن $C_{\\text{Al}} = 897\\text{ J/kg}\\cdot^\\circ\\text{C}$)',
+                steps: [
+                    '1) لا توجد حرارة مضافة من مصدر خارجي ($Q = 0$)، بل يتحول الشغل الميكانيكي المبذول على الألومنيوم ($-W$) إلى زيادة في طاقته الحرارية $\\Delta U$.',
+                    '2) $\\Delta U = m C \\Delta T = (0.40\\text{ kg})(897\\text{ J/kg}\\cdot^\\circ\\text{C})(5.0^\\circ\\text{C}) = 1794\\text{ J} \\approx 1.8 \\times 10^3\\text{ J}$',
+                    '3) من القانون الأول $\\Delta U = Q - W \\Rightarrow W = -1.8 \\times 10^3\\text{ J}$ (أي بذل المثقب شغلاً مقداره $1.8\\text{ kJ}$ على القالب).'
+                ]
+            },
+            {
+                id: 'مسألة 24 (ص 185)',
+                title: 'إسقاط كيس من الرصاص لتسخينه',
+                question: 'كم مرة يتعين عليك إسقاط كيس من الرصاص كتلته $0.50\\text{ kg}$ من ارتفاع $1.5\\text{ m}$ لتسخين الرصاص بمقدار $1.0^\\circ\\text{C}$؟ ($C_{\\text{Pb}} = 130\\text{ J/kg}\\cdot^\\circ\\text{C}$، $g = 9.8\\text{ m/s}^2$)',
+                steps: [
+                    '1) الطاقة الحرارية اللازمة لتسخين الرصاص: $\\Delta U = m C \\Delta T = (0.50)(130)(1.0) = 65\\text{ J}$',
+                    '2) طاقة الوضع المفقودة في السقطة الواحدة: $PE = m g h = (0.50)(9.8)(1.5) = 7.35\\text{ J}$',
+                    '3) عدد مرات الإسقاط: $N = \\frac{65}{7.35} \\approx 8.8 \\rightarrow 9\\text{ مرات}$'
+                ]
+            },
+            {
+                id: 'مسألة 25 (ص 185)',
+                title: 'تحريك كوب الشاي بالملعقة',
+                question: 'عندما تُحرك كوباً من الشاي، تبذل شغلاً مقداره $0.05\\text{ J}$ في كل مرة تُحرك فيها الملعقة بصورة دائرية. كم مرة يجب أن تُحرك الملعقة لرفع درجة حرارة كوب الشاي الذي كتلته $0.15\\text{ kg}$ بمقدار $2.0^\\circ\\text{C}$؟',
+                steps: [
+                    '1) الحرارة النوعية للشاي تساوي تقريباً الحرارة النوعية للماء ($4180\\text{ J/kg}\\cdot^\\circ\\text{C}$).',
+                    '2) الطاقة الحرارية المطلوبة: $\\Delta U = m C \\Delta T = (0.15)(4180)(2.0) = 1254\\text{ J}$',
+                    '3) عدد الدورات المطلوبة: $N = \\frac{1254\\text{ J}}{0.05\\text{ J}} = 25080 \\approx 2.5 \\times 10^4\\text{ مرة}$'
+                ]
+            }
+        ];
+
+        function renderProblems() {
+            const container = document.getElementById('problems-container');
+            container.innerHTML = textbookProblems.map((p, idx) => `
+                <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 shadow-md border border-slate-200 dark:border-navy-700 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="bg-navy-900 text-gold-400 text-xs font-extrabold px-2.5 py-1 rounded-lg">${p.id}</span>
+                            <span class="text-xs font-bold text-slate-500 dark:text-slate-400">${p.title}</span>
+                        </div>
+                        <p class="text-sm leading-relaxed font-semibold text-slate-800 dark:text-slate-200 mb-4">
+                            ${p.question}
+                        </p>
+                    </div>
+                    <div>
+                        <button onclick="toggleSolution(${idx})" id="sol-btn-${idx}" class="w-full py-2 rounded-xl bg-slate-100 dark:bg-navy-800 hover:bg-sky-600 hover:text-white text-sky-700 dark:text-sky-300 font-bold text-xs sm:text-sm transition">
+                            <i class="fa-solid fa-eye ml-1"></i> إظهار خطوات الحل التفصيلية
+                        </button>
+                        <div id="sol-box-${idx}" class="hidden mt-3 p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 space-y-1.5 text-xs sm:text-sm leading-relaxed">
+                            ${p.steps.map(s => `<p>${s}</p>`).join('')}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleSolution(idx) {
+            const box = document.getElementById('sol-box-' + idx);
+            const btn = document.getElementById('sol-btn-' + idx);
+            box.classList.toggle('hidden');
+            if (box.classList.contains('hidden')) {
+                btn.innerHTML = '<i class="fa-solid fa-eye ml-1"></i> إظهار خطوات الحل التفصيلية';
+            } else {
+                btn.innerHTML = '<i class="fa-solid fa-eye-slash ml-1"></i> إخفاء خطوات الحل';
+                if (window.MathJax) MathJax.typesetPromise([box]);
+            }
+        }
+
+        // 8. بنك الأسئلة التحصيلية (15 سؤالاً متنوعاً)
+        const tahsiliQuestions = [
+            {
+                cat: 'تغيرات حالة المادة',
+                q: 'في الشكل البياني لمنحنى التسخين، عند تحول المادة من الحالة الصلبة إلى السائلة (مرحلة الانصهار)، فإن درجة حرارتها:',
+                options: [
+                    'تزداد بانتظام مع الزمن',
+                    'تبقى ثابتة لأن الطاقة المكتسبة تُستهلك في التغلب على قوى الترابط',
+                    'تقل تدريجياً بسبب فقدان الطاقة الحركية',
+                    'تتضاعف عند منتصف مرحلة الانصهار'
+                ],
+                ans: 1,
+                exp: 'أثناء تغير الحالة (الانصهار أو الغليان) تبقى درجة الحرارة ثابتة؛ لأن الطاقة الحرارية المكتسبة تُصرف في تفكيك الروابط بين الجزيئات دون زيادة متوسط طاقتها الحركية.'
+            },
+            {
+                cat: 'الحرارة الكامنة',
+                q: 'كمية الطاقة الحرارية اللازمة لانصهار $1\\text{ kg}$ من المادة الصلبة عند درجة انصهارها تُسمى:',
+                options: [
+                    'الحرارة النوعية',
+                    'السعة الحرارية',
+                    'الحرارة الكامنة للانصهار ($H_f$)',
+                    'الحرارة الكامنة للتبخر ($H_v$)'
+                ],
+                ans: 2,
+                exp: 'الحرارة الكامنة للانصهار $H_f$ هي كمية الطاقة الحرارية اللازمة لصهر $1\\text{ kg}$ من المادة الصلبة، وتقاس بوحدة $\\text{J/kg}$.'
+            },
+            {
+                cat: 'حسابات التحصيلي السريعة',
+                q: 'ما مقدار الطاقة الحرارية اللازمة لصهر $2\\text{ kg}$ من الجليد عند درجة $0^\\circ\\text{C}$؟ (علماً بأن $H_f = 3.34 \\times 10^5\\text{ J/kg}$)',
+                options: [
+                    '$1.67 \\times 10^5\\text{ J}$',
+                    '$3.34 \\times 10^5\\text{ J}$',
+                    '$6.68 \\times 10^5\\text{ J}$',
+                    '$4.52 \\times 10^6\\text{ J}$'
+                ],
+                ans: 2,
+                exp: 'نطبق القانون $Q = m H_f = 2 \\times (3.34 \\times 10^5) = 6.68 \\times 10^5\\text{ J}$.'
+            },
+            {
+                cat: 'تغيرات حالة المادة',
+                q: 'أي العمليات التالية يرافقها <strong>فقد</strong> في الطاقة الحرارية ($Q$ سالبة)؟',
+                options: [
+                    'الانصهار والتبخر',
+                    'التجمد والتكثف',
+                    'الانصهار والتسامي',
+                    'الغليان والتبخر'
+                ],
+                ans: 1,
+                exp: 'عند التجمد (من سائل لصلب) والتكثف (من غاز لسائل) يفقد النظام طاقة حرارية إلى المحيط الخارجي لذا تكون $Q$ سالبة.'
+            },
+            {
+                cat: 'قراءة المنحنيات',
+                q: 'في منحنى التسخين للماء، لماذا يكون ميل الخط المستقيم لمرحلة تسخين الماء السائل أقل انحداراً من ميل مرحلة تسخين الجليد؟',
+                options: [
+                    'لأن كثافة الماء أكبر من كثافة الجليد',
+                    'لأن الحرارة النوعية للماء أكبر من الحرارة النوعية للجليد',
+                    'لأن درجة غليان الماء تساوي $373\\text{ K}$',
+                    'لأن الماء يكتسب حرارة أسرع من الجليد'
+                ],
+                ans: 1,
+                exp: 'يمثل ميل الخط مقلوب الحرارة النوعية ($1/mC$)؛ وبما أن الحرارة النوعية للماء ($4180$) أكبر من الجليد ($2060$) فإن مقلوبها يكون أصغر وبالتالي يكون الخط أقل ميلاً.'
+            },
+            {
+                cat: 'الحرارة الكامنة',
+                q: 'للمادة الواحدة تكون الحرارة الكامنة للتبخر $H_v$ دائماً ............ من الحرارة الكامنة للانصهار $H_f$:',
+                options: [
+                    'أصغر',
+                    'أكبر',
+                    'مساوية',
+                    'نصف'
+                ],
+                ans: 1,
+                exp: 'تحويل السائل إلى غاز يتطلب فصل الجزيئات تماماً عن بعضها والتغلب الكامل على قوى التجاذب، لذا $H_v > H_f$ دائماً.'
+            },
+            {
+                cat: 'القانون الأول في الديناميكا الحرارية',
+                q: 'يُعد القانون الأول في الديناميكا الحرارية ($\Delta U = Q - W$) صياغة أخرى لقانون:',
+                options: [
+                    'حفظ الزخم',
+                    'حفظ الشحنة',
+                    'حفظ الطاقة',
+                    'الجاذبية الكونية'
+                ],
+                ans: 2,
+                exp: 'القانون الأول في الديناميكا الحرارية ينص على أن الطاقة لا تفنى ولا تستحدث بل تتحول من شكل إلى آخر، فهو إعادة صياغة لقانون حفظ الطاقة.'
+            },
+            {
+                cat: 'القانون الأول في الديناميكا الحرارية',
+                q: 'نظام حراري امتص كمية حرارة مقدارها $120\\text{ J}$ وبذل شغلاً مقداره $45\\text{ J}$ أثناء تمدده، ما مقدار التغير في طاقته الحرارية $\\Delta U$؟',
+                options: [
+                    '$+165\\text{ J}$',
+                    '$+75\\text{ J}$',
+                    '$-75\\text{ J}$',
+                    '$-165\\text{ J}$'
+                ],
+                ans: 1,
+                exp: 'امتصاص حرارة يعني $Q = +120\\text{ J}$، وبذل النظام شغلاً يعني $W = +45\\text{ J}$. إذن $\\Delta U = Q - W = 120 - 45 = +75\\text{ J}$.'
+            },
+            {
+                cat: 'القانون الأول في الديناميكا الحرارية',
+                q: 'عندما يُبذل شغل ميكانيكي <strong>على</strong> غاز محصور داخل أسطوانة معزولة حرارياً ($Q = 0$) فينضغط الغاز، فإن درجة حرارته:',
+                options: [
+                    'تزداد لأن الشغل سالب فتزداد $\\Delta U$',
+                    'تقل لأن الغاز يبذل شغلاً',
+                    'تبقى ثابتة دائماً',
+                    'تصل إلى الصفر المطلق'
+                ],
+                ans: 0,
+                exp: 'عند ضغط الغاز يُبذل عليه شغل ($W$ سالب)، ومن $\\Delta U = 0 - (-W) = +W$ تزداد الطاقة الداخلية للغاز فترتفع درجة حرارته (كما في مضخة الإطارات).'
+            },
+            {
+                cat: 'المحركات الحرارية',
+                q: 'محرك حراري يمتص $800\\text{ J}$ من مستودع ساخن ويطرد $600\\text{ J}$ إلى مستودع بارد في كل دورة، ما مقدار كفاءته؟',
+                options: [
+                    '$25\\%$',
+                    '$75\\%$',
+                    '$33.3\\%$',
+                    '$20\\%$'
+                ],
+                ans: 0,
+                exp: 'أولاً الشغل $W = Q_H - Q_L = 800 - 600 = 200\\text{ J}$. ثم الكفاءة $e = \\frac{W}{Q_H} = \\frac{200}{800} = 0.25 = 25\\%$.'
+            },
+            {
+                cat: 'المحركات الحرارية',
+                q: 'لماذا لا يمكن أن تصل كفاءة أي محرك حراري عملي إلى $100\\%$؟',
+                options: [
+                    'لأن المستودع البارد درجة حرارته صفر كلفن',
+                    'لوجود حرارة ضائعة (مفقودة) تُطرد دائماً إلى المستودع البارد',
+                    'لأن الشغل الناتج أكبر من الحرارة الداخلة',
+                    'لأن المحرك يخالف القانون الأول'
+                ],
+                ans: 1,
+                exp: 'تولد جميع المحركات الحرارية حرارة ضائعة $Q_L > 0$ تُفقد إلى المحيط، فلا تتحول الحرارة الداخلة كلها إلى شغل نافع.'
+            },
+            {
+                cat: 'المبردات والمضخات الحرارية',
+                q: 'أداة تعمل على انتزاع الطاقة الحرارية من الجسم الأبرد وإضافتها إلى الجسم الأسخن ببذل شغل ميكانيكي:',
+                options: [
+                    'المحرك الحراري',
+                    'المبرد (الثلاجة)',
+                    'المسعر الحراري',
+                    'الترمومتر'
+                ],
+                ans: 1,
+                exp: 'المبرد (الثلاجة) والمضخة الحرارية ينقلان الحرارة من الوسط البارد إلى الساخن عكس الاتجاه الطبيعي وذلك ببذل شغل ميكانيكي بواسطة الضاغط.'
+            },
+            {
+                cat: 'المبردات والمضخات الحرارية',
+                q: 'ثلاجة تنتزع حرارة مقدارها $300\\text{ J}$ من داخلها ($Q_L$) عندما يبذل محركها شغلاً مقداره $100\\text{ J}$ ($W$)، كم تبلغ الحرارة المطرودة للهواء الخارجي ($Q_H$)؟',
+                options: [
+                    '$200\\text{ J}$',
+                    '$300\\text{ J}$',
+                    '$400\\text{ J}$',
+                    '$3\\text{ J}$'
+                ],
+                ans: 2,
+                exp: 'في المبرد تكون الحرارة المطرودة للمستودع الساخن مساوية لمجموع الحرارة المنتزعة والشغل المبذول: $Q_H = Q_L + W = 300 + 100 = 400\\text{ J}$.'
+            },
+            {
+                cat: 'القانون الثاني والإنتروبي',
+                q: 'مقياس لعدم الانتظام (الفوضى) في النظام الحراري يُعرف بـ:',
+                options: [
+                    'الإنثالبي',
+                    'الإنتروبي',
+                    'الحرارة الكامنة',
+                    'التوصيل الحراري'
+                ],
+                ans: 1,
+                exp: 'الإنتروبي (Entropy) هو مقياس الفوضى أو عدم الانتظام في النظام الفيزيائي.'
+            },
+            {
+                cat: 'القانون الثاني والإنتروبي',
+                q: 'في أي الحالات التالية <strong>يقل</strong> إنتروبي النظام المدروس؟',
+                options: [
+                    'انصهار مكعب من الجليد',
+                    'تبخر كمية من الماء السائل',
+                    'تكثف بخار الماء وتحوله إلى قطرات سائل',
+                    'تسخين غاز داخل وعاء'
+                ],
+                ans: 2,
+                exp: 'عند تكثف البخار إلى سائل تقترب الجزيئات وتصبح أكثر انتظاماً (تقل الفوضى)، لذا يقل إنتروبي البخار المتكثف.'
+            }
+        ];
+
+        let currentQIndex = 0;
+        let userAnswers = new Array(tahsiliQuestions.length).fill(null);
+        let timerInterval = null;
+        let timeRemaining = 15 * 60; // 15 دقيقة
+
+        function startQuiz() {
+            const nameInput = document.getElementById('student-name-input').value.trim();
+            if (!nameInput) {
+                // تنبيه أنيق داخل الواجهة بدون alert()
+                const inputEl = document.getElementById('student-name-input');
+                inputEl.classList.add('border-rose-500', 'ring-2', 'ring-rose-400');
+                inputEl.placeholder = 'يرجى كتابة اسمك أولاً لإصدار الشهادة!';
+                inputEl.focus();
+                return;
+            }
+
+            currentQIndex = 0;
+            userAnswers.fill(null);
+            timeRemaining = 15 * 60;
+
+            document.getElementById('quiz-start-screen').classList.add('hidden');
+            document.getElementById('quiz-result-screen').classList.add('hidden');
+            document.getElementById('quiz-active-screen').classList.remove('hidden');
+
+            startTimer();
+            renderQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                const mins = Math.floor(timeRemaining / 60);
+                const secs = timeRemaining % 60;
+                document.getElementById('quiz-timer').textContent =
+                    `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function renderQuestion() {
+            const qObj = tahsiliQuestions[currentQIndex];
+            document.getElementById('quiz-q-counter').textContent = `السؤال ${currentQIndex + 1} من ${tahsiliQuestions.length}`;
+            document.getElementById('quiz-category-badge').textContent = qObj.cat;
+            document.getElementById('quiz-question-text').innerHTML = qObj.q;
+
+            const progress = ((currentQIndex + 1) / tahsiliQuestions.length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${progress}%`;
+
+            const optionsList = document.getElementById('quiz-options-list');
+            const selected = userAnswers[currentQIndex];
+            const letters = ['أ', 'ب', 'ج', 'د'];
+
+            optionsList.innerHTML = qObj.options.map((opt, i) => {
+                let btnStyle = 'bg-slate-50 dark:bg-navy-800/70 border-slate-200 dark:border-navy-700 hover:border-sky-500';
+                let badgeStyle = 'bg-slate-200 dark:bg-navy-900 text-slate-700 dark:text-slate-300';
+
+                if (selected !== null) {
+                    if (i === qObj.ans) {
+                        btnStyle = 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-900 dark:text-emerald-200';
+                        badgeStyle = 'bg-emerald-600 text-white';
+                    } else if (i === selected && selected !== qObj.ans) {
+                        btnStyle = 'bg-rose-50 dark:bg-rose-950/50 border-rose-500 text-rose-900 dark:text-rose-200';
+                        badgeStyle = 'bg-rose-600 text-white';
+                    }
+                }
+
+                return `
+                    <button onclick="selectAnswer(${i})" ${selected !== null ? 'disabled' : ''}
+                        class="w-full text-right p-4 rounded-xl border-2 font-bold text-sm sm:text-base flex items-center gap-3 transition ${btnStyle}">
+                        <span class="w-8 h-8 rounded-lg flex-shrink-0 flex items-center justify-center font-extrabold ${badgeStyle}">
+                            ${letters[i]}
+                        </span>
+                        <span class="flex-1">${opt}</span>
+                    </button>
+                `;
+            }).join('');
+
+            // عرض التغذية الراجعة إذا أجاب الطالب على هذا السؤال
+            const fbBox = document.getElementById('quiz-feedback-box');
+            if (selected !== null) {
+                const isCorrect = selected === qObj.ans;
+                fbBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-500', 'bg-rose-50', 'border-rose-500', 'dark:bg-emerald-950/40', 'dark:bg-rose-950/40');
+                if (isCorrect) {
+                    fbBox.classList.add('bg-emerald-50', 'dark:bg-emerald-950/40', 'border-emerald-500');
+                    fbBox.innerHTML = `<strong class="text-emerald-700 dark:text-emerald-400 block mb-1"><i class="fa-solid fa-circle-check ml-1"></i> أحسنت! إجابة صحيحة</strong> ${qObj.exp}`;
+                } else {
+                    fbBox.classList.add('bg-rose-50', 'dark:bg-rose-950/40', 'border-rose-500');
+                    fbBox.innerHTML = `<strong class="text-rose-700 dark:text-rose-400 block mb-1"><i class="fa-solid fa-circle-xmark ml-1"></i> إجابة غير صحيحة — التفسير العلمي:</strong> ${qObj.exp}`;
+                }
+            } else {
+                fbBox.classList.add('hidden');
+            }
+
+            document.getElementById('quiz-prev-btn').disabled = currentQIndex === 0;
+            const nextBtn = document.getElementById('quiz-next-btn');
+            if (currentQIndex === tahsiliQuestions.length - 1) {
+                nextBtn.innerHTML = 'إنهاء وعرض الشهادة <i class="fa-solid fa-award mr-1"></i>';
+            } else {
+                nextBtn.innerHTML = 'السؤال التالي <i class="fa-solid fa-arrow-left mr-1"></i>';
+            }
+
+            if (window.MathJax) {
+                MathJax.typesetPromise([document.getElementById('quiz-active-screen')]);
+            }
+        }
+
+        function selectAnswer(optionIdx) {
+            if (userAnswers[currentQIndex] !== null) return;
+            userAnswers[currentQIndex] = optionIdx;
+            renderQuestion();
+        }
+
+        function nextQuestion() {
+            if (currentQIndex < tahsiliQuestions.length - 1) {
+                currentQIndex++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQIndex > 0) {
+                currentQIndex--;
+                renderQuestion();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            document.getElementById('quiz-active-screen').classList.add('hidden');
+            document.getElementById('quiz-result-screen').classList.remove('hidden');
+
+            let score = 0;
+            tahsiliQuestions.forEach((q, idx) => {
+                if (userAnswers[idx] === q.ans) score++;
+            });
+
+            const percent = Math.round((score / tahsiliQuestions.length) * 100);
+            const studentName = document.getElementById('student-name-input').value.trim() || 'طالب متميز';
+
+            document.getElementById('result-summary-text').textContent =
+                `أجبت بشكل صحيح على ${score} من أصل ${tahsiliQuestions.length} سؤالاً بنسبة ${percent}%`;
+
+            document.getElementById('cert-student-name').textContent = studentName;
+            document.getElementById('cert-score-percent').textContent = `${percent}%`;
+
+            let grade = 'يحتاج إلى مراجعة';
+            if (percent >= 90) grade = 'ممتاز مرتفع — جاهز للتحصيلي 100%';
+            else if (percent >= 80) grade = 'جيد جداً مرتفع';
+            else if (percent >= 70) grade = 'جيد';
+            else if (percent >= 60) grade = 'مقبول';
+            document.getElementById('cert-grade-label').textContent = `(${grade})`;
+
+            const today = new Date().toLocaleDateString('ar-SA', { year: 'numeric', month: 'long', day: 'numeric' });
+            document.getElementById('cert-date').textContent = `التاريخ: ${today}`;
+
+            // تعبئة المراجعة الشاملة
+            const reviewList = document.getElementById('quiz-review-list');
+            reviewList.innerHTML = tahsiliQuestions.map((q, idx) => {
+                const uAns = userAnswers[idx];
+                const isRight = uAns === q.ans;
+                return `
+                    <div class="p-4 rounded-xl border ${isRight ? 'border-emerald-300 bg-emerald-50/50 dark:bg-emerald-950/20' : 'border-rose-300 bg-rose-50/50 dark:bg-rose-950/20'}">
+                        <div class="flex items-center justify-between font-bold mb-1">
+                            <span>${idx + 1}. ${q.q}</span>
+                            <span class="text-xs px-2 py-0.5 rounded-full ${isRight ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">
+                                ${isRight ? 'صحيحة' : 'خاطئة'}
+                            </span>
+                        </div>
+                        <p class="text-xs text-emerald-700 dark:text-emerald-400 font-bold">
+                            الإجابة الصحيحة: ${q.options[q.ans]}
+                        </p>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">${q.exp}</p>
+                    </div>
+                `;
+            }).join('');
+
+            if (window.MathJax) {
+                MathJax.typesetPromise([document.getElementById('quiz-result-screen')]);
+            }
+        }
+
+        function resetQuiz() {
+            document.getElementById('quiz-result-screen').classList.add('hidden');
+            document.getElementById('quiz-start-screen').classList.remove('hidden');
+        }
+
+        // تهيئة الصفحة عند التحميل
+        window.onload = function() {
+            renderProblems();
+            selectCurveStage('AB');
+            calculatePhaseEnergy();
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        };
+    </script>
+</body>
+</html>
